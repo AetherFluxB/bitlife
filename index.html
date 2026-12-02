@@ -133,6 +133,12 @@ button{font-family:inherit}
 .desc{font-size:15px;line-height:2;color:#3c4a42;margin-bottom:22px;white-space:pre-wrap}
 .desc b{color:var(--green-deep)}
 .desc .quote{display:block;padding:12px 16px;margin:12px 0;border-left:3px solid var(--yellow);background:rgba(255,244,194,.35);border-radius:0 10px 10px 0;color:#5b4a1a;font-size:14.5px}
+.event-quote{
+  font-family:var(--serif);font-size:13.5px;line-height:1.95;color:#7a5a00;
+  padding:10px 14px;margin:0 0 16px;border-left:2px solid rgba(242,201,76,.65);
+  background:rgba(255,244,194,.22);border-radius:0 10px 10px 0;
+  letter-spacing:.4px;
+}
 
 .choices{display:flex;flex-direction:column;gap:10px}
 .choice{
@@ -441,6 +447,28 @@ button{font-family:inherit}
 .dream-call-sub{font-size:12px;color:#8a6a1a;margin:8px 0 16px;line-height:1.8}
 .dream-call .btn{margin:4px}
 .dream-btn{min-width:170px}
+.quote-screen{
+  min-height:72vh;display:flex;align-items:center;justify-content:center;
+  border-radius:24px;padding:60px 24px;text-align:center;
+  background:
+    radial-gradient(700px 320px at 50% 0%,rgba(242,201,76,.10),transparent 70%),
+    linear-gradient(180deg,#0b1511,#060a08);
+  color:#f4ecd6;box-shadow:var(--shadow-lg);
+  animation:fadeIn .35s ease both;
+}
+.quote-text{animation:quoteUp .9s ease both}
+@keyframes quoteUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.quote-inner{max-width:680px}
+.quote-text{
+  font-family:var(--serif);font-size:26px;line-height:2.1;letter-spacing:1.5px;
+  color:#f4ecd6;text-shadow:0 2px 24px rgba(0,0,0,.45);white-space:pre-wrap;
+}
+.quote-continue{
+  margin-top:38px;background:none;border:1px solid rgba(244,236,214,.32);
+  color:#e8d9a8;border-radius:999px;padding:10px 26px;font-size:12px;
+  letter-spacing:3px;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.quote-continue:hover{background:rgba(244,236,214,.08);border-color:rgba(244,236,214,.7)}
 .dream-screen{
   min-height:68vh;display:flex;align-items:center;justify-content:center;
   border-radius:24px;padding:48px 24px;text-align:center;
@@ -451,6 +479,10 @@ button{font-family:inherit}
 }
 .dream-inner{max-width:520px}
 .dream-kicker{font-size:10.5px;letter-spacing:4px;color:#a99a6d;margin-bottom:26px}
+.dream-quote{
+  font-family:var(--serif);font-size:20px;line-height:2.05;color:#e8d9a8;
+  letter-spacing:1px;margin-bottom:30px;
+}
 .dream-line{font-family:var(--serif);font-size:23px;line-height:2.1;letter-spacing:1px}
 .dream-line.dim{color:#b9a97d;font-size:18px}
 .dream-screen .dream-btn{margin-top:30px}
@@ -463,15 +495,15 @@ button{font-family:inherit}
   border:1px solid rgba(181,68,47,.15);font-size:13.5px;line-height:2;color:#6b3b2e;
 }
 .diary-row{
-  display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;
+  display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;
   padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.8;
-}
-.diary-life{
-  font-size:10px;padding:2px 7px;border-radius:999px;background:var(--green-soft);
-  color:var(--green-deep);white-space:nowrap;margin-top:2px;
 }
 .diary-text{color:#3c4a42}
 .diary-term{font-size:11px;color:var(--faint);white-space:nowrap;margin-top:2px}
+.diary-break{
+  margin:16px 0 4px;padding-top:12px;border-top:1px solid var(--line);
+  font-family:var(--serif);font-size:15px;color:#7a5a00;letter-spacing:1px;
+}
 
 /* ---------- gallery ---------- */
 .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -529,8 +561,11 @@ button{font-family:inherit}
   .dream-screen{padding:34px 16px;min-height:60vh}
   .dream-line{font-size:19px}
   .dream-line.dim{font-size:16px}
+  .dream-quote{font-size:16px;line-height:2}
+  .quote-screen{padding:40px 16px;min-height:60vh}
+  .quote-text{font-size:19px;line-height:2}
   .dream-call{padding:18px 14px}
-  .diary-row{grid-template-columns:auto 1fr;gap:6px}
+  .diary-row{grid-template-columns:1fr;gap:4px}
   .diary-term{display:none}
   .layout{gap:12px}
   .card{padding:20px 18px;border-radius:16px;margin-bottom:12px}
@@ -1533,7 +1568,7 @@ const NAIWA_EVENTS = {
         t: '私聊他“恭喜”',
         e: { 心态: 2 },
         reqCourage: 2,
-        special: () => ({ reply: '他回：“谢谢。”\n\n过了一会儿，他又发：“请你看电影？”\n\n你看着这句话，心跳得很快。然后他补了一句：“开玩笑的，最近太忙了。”\n\n你说“没事”。', bond: 2, memory: 'award' }),
+        special: () => ({ reply: '他回：“谢谢。”\n\n过了一会儿，他又发：“请你吃饭？”\n\n你看着这句话，不知道该怎么回。然后他补了一句：“开玩笑的，最近太忙了。”\n\n你说“没事”。', bond: 2, memory: 'award' }),
       },
       {
         t: '截图存起来',
@@ -2273,18 +2308,16 @@ const HORROR_EVENTS = {
 /* 第一段日记补充：把图片里的句子放进日常，而不是堆在结局 */
 DIARY[1].push(
   { text: '你存过他的照片。换手机的时候，你把它移了过去。你没有说。', cond: p => (p.life || 1) === 1 && !!p.flags.metNaiwa },
-  { text: '遇见他已经是你一生中最大的幸运。每天能看见他，就很满足了。', cond: p => (p.life || 1) === 1 && p.bond >= 12 },
-  { text: '你并不奢望有一天能站在他身旁。你只是想让他知道，他的光曾经照亮过你。', cond: p => (p.life || 1) === 1 && p.bond >= 18 },
-  { text: '你早就知道，你对他来说没有那么重要。可他还是成了你的整个世界。', cond: p => (p.life || 1) === 1 && p.bond >= 20 },
-  { text: '你只是单纯地很喜欢他。想看见他，想和他说话，想他过得好。没有别的。', cond: p => (p.life || 1) === 1 && !!p.flags.metNaiwa },
+  { text: '你删掉了打好的那句话。屏幕上只剩一个光标。', cond: p => (p.life || 1) === 1 && p.bond >= 10 },
+  { text: '你有时候会想，如果那天没有接过那瓶水，后来会怎样。想完又觉得，还是不要。', cond: p => (p.life || 1) === 1 && p.bond >= 12 },
+  { text: '你和他之间总是隔着几个人。你早就习惯了站在最外面。', cond: p => (p.life || 1) === 1 && p.bond >= 20 },
+  { text: '你记得他不吃香菜。记得他喝水前会把瓶盖拧开再拧紧。你记得很多没用的事。', cond: p => (p.life || 1) === 1 && !!p.flags.metNaiwa },
 );
 DIARY[4].push(
-  { text: '你开始练习不去打扰他。那些忍住没去打扰的瞬间，你比谁都疼。', cond: p => (p.life || 1) === 1 },
-  { text: '面无表情地擦肩而过是假的，回头看你是真的。', cond: p => (p.life || 1) === 1 && p.bond >= 15 },
+  { text: '你开始练习不去打扰他。', cond: p => (p.life || 1) === 1 },
 );
 DIARY[5].push(
-  { text: '你希望他永远发光，而你永远为他热泪盈眶。', cond: p => (p.life || 1) === 1 && p.memories.includes('stage_far') },
-  { text: '也许遗憾才是世间最常有的事情吧。无论你如何加快脚步向他奔去，最后还是偏离了路线。', cond: p => (p.life || 1) === 1 },
+  { text: '最后，也没有找到与他有一丁点的交集。', cond: p => (p.life || 1) === 1 },
 );
 
 const LIFE1_EVENTS = {
@@ -2292,6 +2325,7 @@ const LIFE1_EVENTS = {
     {
       id: 'l1_wait', title: '那天我一直在等', tag: '奶龙', forced: true, order: 6.2,
       cond: p => (p.life || 1) === 1,
+      quoteFull: '那天我一直在等，手机一亮我都以为是你，可是后来天黑了。',
       text: '那天你一直在等。\n\n手机放在桌上，屏幕一亮，你都以为是他。\n\n你点开，是班级群，是外卖，是运营商。\n\n后来天黑了。你把手机扣在桌上，又翻过来看了一眼。',
       choices: [
         {
@@ -2299,7 +2333,7 @@ const LIFE1_EVENTS = {
           e: { 心态: -4 },
           special: p => {
             p.flags.l1Waited = true;
-            return { reply: '十一点半，他终于回了一个“刚看到”。\n\n你打了很长一段，最后只发了“没事”。\n\n你看着那两个字，觉得自己有点可笑。\n\n但你还是把他的回复又看了一遍。', memory: 'waiting' };
+            return { reply: '十一点半，他终于回了一个“刚看到”。\n\n你打了很长一段，最后只发了“没事”。\n\n你看着那两个字，觉得自己有点可笑。\n\n屏幕暗下去，映出你的脸。\n\n你把那两个字又看了一遍。', memory: 'waiting' };
           },
         },
         {
@@ -2317,6 +2351,7 @@ const LIFE1_EVENTS = {
     {
       id: 'l1_seat', title: '他的座位', tag: '奶龙', order: 5.1,
       cond: p => (p.life || 1) === 1,
+      quote: '面无表情的擦肩而过是假的，回头看你是真的。',
       text: '进教室的时候，你第一反应是看他的座位。\n\n他在。他抬头，和你对上了眼。\n\n你立刻移开视线，假装在找后排的位置。',
       choices: [
         {
@@ -2339,7 +2374,7 @@ const LIFE1_EVENTS = {
     {
       id: 'l1_exam', title: '成绩单', tag: '学业', order: 4.9,
       cond: p => (p.life || 1) === 1,
-      text: '期中排名出来，他专业第一。\n\n你在中游，名字要往下翻很久。\n\n你看着他的分数，突然觉得，自己和他之间隔着的不是一张成绩单。',
+      text: '期中排名出来，他专业第一。\n\n你在中游，名字要往下翻很久。\n\n你把他那栏的分数看了一遍，回宿舍之后，又写在一张便签上。\n\n便签贴在书桌前。你每天都能看见。\n\n你很崇拜他。也第一次清楚地知道，自己和他差在哪里。',
       choices: [
         { t: '去问他题', e: { 心态: 2, 绩点: 0.02 }, special: () => ({ reply: '你抱着书去找他。\n\n他讲题的时候很耐心，讲完还问“要不要再来一道”。\n\n你点头。其实你听进去的不多，你只是在看他握笔的手。', bond: 1, courage: 1 }) },
         { t: '自己刷夜，追上一点是一点', e: { 体力: -4, 绩点: 0.03 }, r: '你在自习室坐到闭馆。\n\n回宿舍的路上，你想起他的分数，又想起自己的。\n\n你告诉自己，慢慢来。' },
@@ -2352,7 +2387,7 @@ const LIFE1_EVENTS = {
     {
       id: 'l1_low', title: '七天', tag: '奶龙', forced: true, order: 6.2,
       cond: p => (p.life || 1) === 1,
-      text: '他很久没有回你消息。\n\n你数了一下，七天。\n\n你吃不下饭，在床上躺了两天。室友把饭放在你桌上，说“你多少吃一点”。\n\n你看着天花板，觉得自己像被抽空了一样。',
+      text: '他很久没有回你消息。\n\n你数了一下，七天。\n\n你吃不下饭，在床上躺了两天。室友把饭放在你桌上，说“你多少吃一点”。\n\n你盯着天花板，连翻身都嫌累。',
       choices: [
         {
           t: '起来吃饭，跟室友说谢谢',
@@ -2379,7 +2414,7 @@ const LIFE1_EVENTS = {
         {
           t: '继续偷偷看',
           e: { 心态: 3 },
-          special: () => ({ reply: '他打到关键处，眉头皱起来。\n\n你突然觉得，他很好看。\n\n他身上的味道很干净，像刚洗过的衣服。你不敢深呼吸。\n\n那一局他赢了，回头冲你笑了一下。你低下头，假装在看手机。', bond: 1, memory: 'dorm_face' }),
+          special: () => ({ reply: '他打到关键处，眉头皱起来。\n\n你突然觉得，他很好看。\n\n屏幕的光落在他侧脸上。你看了一会儿，又低头看键盘。\n\n他身上的洗衣液味道很淡。你往后靠了一点，又往前坐了一点。\n\n那一局他赢了，回头冲你笑了一下。你低下头，假装在看手机。', bond: 1, memory: 'dorm_face' }),
         },
         {
           t: '移开视线，专心看游戏',
@@ -2401,7 +2436,7 @@ const LIFE1_EVENTS = {
         {
           t: '买好送上去',
           e: { 体力: -2, 心态: 3 },
-          special: () => ({ reply: '你跑下楼，买了一瓶他常喝的水。\n\n他接过去，说“谢了”。\n\n你站在门口，想说“不客气”，又觉得太正式。\n\n最后你只说了一个“嗯”。', bond: 1, memory: 'errand' }),
+          special: () => ({ reply: '你跑下楼，买了一瓶他常喝的水。\n\n他接过去，说“谢了”。\n\n你站在门口，想说“不客气”，又觉得太正式。\n\n最后你只说了一个“嗯”。\n\n那天晚上，你心情很好。室友问你捡到什么了，你说没有。\n\n可你觉得，能为他做点什么，是这四年里最开心的事。', bond: 1, memory: 'errand' }),
         },
         {
           t: '等他再问一遍',
@@ -2418,7 +2453,7 @@ const LIFE1_EVENTS = {
     {
       id: 'l1_envy', title: '马路对面', tag: '奶龙', order: 5.2,
       cond: p => (p.life || 1) === 1,
-      text: '他和室友勾肩搭背地从食堂出来。\n\n你站在马路对面，手里拎着打包的饭。\n\n你突然很羡慕他们，能每天都见到他。',
+      text: '他和室友勾肩搭背地从食堂出来。\n\n他朋友很多，走到哪里都有人叫他。\n\n你站在马路对面，手里拎着打包的饭。\n\n你突然很羡慕他们，能每天都见到他。\n\n你低下头，假装在看手机。',
       choices: [
         { t: '过去打个招呼', reqCourage: 2, e: { 心态: 2 }, special: () => ({ reply: '你穿过马路，叫了他的名字。\n\n他停下来，说“你也在这儿”。\n\n他的室友看了你一眼，继续往前走。\n\n你和他并排走了一小段，然后你说“我先回去了”。', bond: 1, courage: 1 }) },
         { t: '远远看着，等他们走远', e: { 心态: -2 }, r: '你站在树后面，看着他们拐进宿舍楼。\n\n手里的饭已经凉了。\n\n你突然不想吃了。' },
@@ -2431,6 +2466,7 @@ const LIFE1_EVENTS = {
     {
       id: 'l1_gift', title: '敷衍的谢谢', tag: '奶龙', forced: true, order: 6.2,
       cond: p => (p.life || 1) === 1,
+      quote: '我并不奢望有一天能站在你身旁。我只是想让你知道，你的光芒曾照亮过我。',
       text: '你省了两个月的生活费，买了一个他提过的东西。\n\n他接过去，看了一眼，说“谢谢”。\n\n然后把它放在桌角，继续打游戏。\n\n你站在旁边，觉得自己应该说点什么。',
       choices: [
         {
@@ -2446,13 +2482,14 @@ const LIFE1_EVENTS = {
         {
           t: '什么也不说，转身走',
           e: { 心态: -3 },
-          special: () => ({ reply: '你走到门口，他叫住你：“哎，谢了啊。”\n\n你没有回头，说“没事”。\n\n回到宿舍，你把剩下的钱算了算，这个月要吃泡面了。\n\n但你不后悔。', memory: 'gift' }),
+          special: () => ({ reply: '你走到门口，他叫住你：“哎，谢了啊。”\n\n你没有回头，说“没事”。\n\n回到宿舍，你把剩下的钱算了算，这个月要吃泡面了。\n\n但你不后悔。\n\n可他那句“谢谢”，你听了很多遍。', memory: 'gift' }),
         },
       ],
     },
     {
       id: 'l1_stage', title: '台下', tag: '奶龙', forced: true, order: 6.3,
       cond: p => (p.life || 1) === 1,
+      quoteFull: '我希望他永远发光，而我永远为他热泪盈眶。',
       text: '他参加舞台剧，在群里发了演出信息。\n\n你坐在最后一排，灯暗下来的时候，心跳得很快。\n\n他在台上，和平时不一样。\n\n谢幕的时候，所有人都在鼓掌。你没有。你只是看着他。',
       choices: [
         {
@@ -2475,7 +2512,8 @@ const LIFE1_EVENTS = {
     {
       id: 'l1_cry', title: '被子里', tag: '奶龙', order: 5.0,
       cond: p => (p.life || 1) === 1,
-      text: '夜里熄灯之后，你把被子拉到头顶。\n\n你想起他今天和别人说笑的样子，眼泪突然就掉下来了。\n\n你不敢出声，怕室友听见。\n\n你只是很想他，想得心口发疼。\n\n你怕自己打扰他，怕自己成为负担。\n\n但你从来没有觉得，喜欢他是一件错的事。',
+      quote: '那些忍住没去打扰你的瞬间，我比谁都疼。',
+      text: '夜里熄灯之后，你把被子拉到头顶。\n\n你想起他今天和别人说笑的样子，眼泪突然就掉下来了。\n\n你不敢出声，怕室友听见。\n\n你只是很想他。想得心口发疼。\n\n你怕自己打扰他，怕自己成为负担。\n\n你把自己的喜欢藏得很好。藏到连自己都快信了。\n\n可喜欢他这件事，你从来没有觉得是错的。',
       choices: [
         {
           t: '哭完，擦干，睡觉',
@@ -2500,12 +2538,13 @@ const LIFE1_EVENTS = {
     {
       id: 'l1_birthday', title: '一个拥抱', tag: '奶龙', forced: true, order: 6.2,
       cond: p => (p.life || 1) === 1,
+      quoteFull: '我知他遥远如月亮，但又好似贴近我心脏。',
       text: '生日那天，你没打算告诉任何人。\n\n晚上，他忽然在微信上发了一句“生日快乐”。\n\n他说他是听别人说的，没准备礼物。\n\n你看着那四个字，回了一个“谢谢”。\n\n然后你小心翼翼地问：“可以抱一下吗？”\n\n他愣了一下，张开手。',
       choices: [
         {
           t: '抱久一点',
           e: { 心态: 4 },
-          special: () => ({ reply: '你抱住他，闻到他衣服上的洗衣液味道。\n\n你偷偷哭了。\n\n在他发现之前，你把眼泪擦在他看不见的肩膀上。\n\n他说“行了行了”，笑着推开你。\n\n那天晚上，你一直记得那个温度。', bond: 2, memory: 'birthday_hug' }),
+          special: () => ({ reply: '你抱住他，闻到他衣服上的洗衣液味道。\n\n你偷偷哭了。\n\n在他发现之前，你把眼泪擦在他看不见的肩膀上。\n\n他说“行了行了”，笑着推开你。\n\n那天晚上，你把那只肩膀露在被子外面，很久没有动。\n\n你一直记得那个温度。', bond: 2, memory: 'birthday_hug' }),
         },
         {
           t: '很快松开',
@@ -2522,9 +2561,10 @@ const LIFE1_EVENTS = {
     {
       id: 'l1_nospeak', title: '忍住', tag: '奶龙', order: 5.0,
       cond: p => (p.life || 1) === 1,
+      quote: '我试着不去打扰你的生活。',
       text: '你几天没见到他了。\n\n你点开他的头像，又退出来。\n\n你打了一句“最近怎么没看到你”，删掉。\n\n你告诉自己，不要打扰他。',
       choices: [
-        { t: '忍住，不发', e: { 心态: -2 }, special: () => ({ reply: '你把手机放在桌上，去做别的事。\n\n十分钟后，你又拿起来看了一眼。\n\n那些忍住没去打扰他的瞬间，你比谁都疼。', courage: 1 }) },
+        { t: '忍住，不发', e: { 心态: -2 }, special: () => ({ reply: '你把手机放在桌上，去做别的事。\n\n十分钟后，你又拿起来看了一眼。\n\n你打开他的对话框，又关掉。屏幕暗下去，映出你的脸。', courage: 1 }) },
         { t: '发出去', e: { 心态: 2 }, special: () => ({ reply: '你发了“最近怎么没看到你”。\n\n他过了很久才回：“在忙比赛。”\n\n你说“加油”。\n\n他说“嗯”。\n\n你把这两个字看了很多遍。', bond: 1 }) },
         { t: '去他常去的食堂碰碰运气', e: { 体力: -2, 心态: 1 }, special: () => ({ reply: '你在食堂转了两圈，没有看到他。\n\n你打了一份饭，坐在他常坐的位置旁边。\n\n吃到一半，你听见有人叫他的名字。\n\n你没有抬头。' }) },
       ],
@@ -2535,6 +2575,7 @@ const LIFE1_EVENTS = {
     {
       id: 'l1_far', title: '远处', tag: '奶龙', order: 5.0,
       cond: p => (p.life || 1) === 1,
+      quote: '也许遗憾才是世间最常有的事情吧。',
       text: '他保研了，越来越忙。\n\n你偶尔在实验室楼下看到他，和一群人在一起。\n\n你没有走过去。\n\n你想起大一那个夏天，他递给你一瓶水。',
       choices: [
         { t: '去说一句“恭喜”', reqCourage: 2, e: { 心态: 3 }, special: () => ({ reply: '你走过去，说“恭喜”。\n\n他抬头，笑了一下：“谢谢。”\n\n他身边的人看了你一眼。\n\n你说“那我先走了”。\n\n他说“好”。', bond: 1, courage: 1 }) },
@@ -2548,6 +2589,7 @@ const LIFE1_EVENTS = {
     {
       id: 'l1_empty', title: '空座位', tag: '毕业', order: 5.0,
       cond: p => (p.life || 1) === 1,
+      quote: '春风迎面吹来的时候，我就站在你身后，就好像，春天正在把你推向我。',
       text: '大四的教室空了一半。\n\n你走进教室，第一反应还是看他的座位。\n\n座位是空的。\n\n窗外的树和四年前一样。你突然想起，春天迎面吹来的时候，你就站在他身后，好像春天正在把你推向他。',
       choices: [
         { t: '在教室里坐一会儿', e: { 心态: 3 }, r: '你坐在他的位置上，看着黑板。\n\n阳光从窗户照进来，灰尘在光里飘。\n\n你坐了很久，直到有人来关灯。' },
@@ -2571,7 +2613,7 @@ const LIFE2_EVENTS = {
     {
       id: 'l2_return', title: '九月又来了', tag: '奶龙', forced: true, order: 0.1,
       cond: p => p.life === 2,
-      text: '你睁开眼。\n\n头顶是军训宿舍的上铺床板。窗外蝉鸣很大，太阳把窗帘照得发白。\n\n手机屏幕上写着：九月。\n\n你记得这一天。你记得那瓶水，记得他递过来的时候，手背上有晒红的印子。\n\n你不知道这是梦。你只知道自己回来了。',
+      text: '你睁开眼。\n\n头顶是军训宿舍的上铺床板。窗外蝉鸣很大，太阳把窗帘照得发白。\n\n手机屏幕上写着：九月。\n\n你记得这一天。你记得那瓶水，记得他递过来的时候，手背上有晒红的印子。\n\n你不知道这是怎么回事。\n\n窗外的蝉鸣、床板的裂纹、手机上的九月，都和记忆里一样。',
       choices: [
         {
           t: '这次，先把水递给他',
@@ -2582,14 +2624,14 @@ const LIFE2_EVENTS = {
           },
         },
         {
-          t: '先确认这是不是梦',
+          t: '先掐自己一下',
           e: { 心态: -2 },
-          special: () => ({ reply: '你掐了自己一下。\n\n很疼。\n\n你又看了一眼手机上的日期。\n\n不是梦。至少现在不是。', memory: 'l2_return' }),
+          special: () => ({ reply: '你掐了自己一下。\n\n很疼。\n\n你又看了一眼手机上的日期。\n\n日期没有错。\n\n你确实回到了九月。', memory: 'l2_return' }),
         },
         {
           t: '躺着，等哨声响',
           e: { 心态: 3 },
-          special: () => ({ reply: '你躺在床上，听着外面的脚步声。\n\n你想起第一段人生里，你也是这么躺着，等哨声。\n\n但这一次，你心里多了一点东西。\n\n你说不清那是什么。', memory: 'l2_return' }),
+          special: () => ({ reply: '你躺在床上，听着外面的脚步声。\n\n你想起上一次，你也是这么躺着，等哨声。\n\n但这一次，你心里多了一点东西。\n\n你说不清那是什么。', memory: 'l2_return' }),
         },
       ],
     },
@@ -2619,9 +2661,19 @@ const LIFE2_EVENTS = {
       ],
     },
     {
+      id: 'l2_qiangke', title: '教务系统', tag: '学业', forced: true, order: 3.5,
+      cond: p => p.life === 2,
+      text: '选课系统晚上八点开放。\n\n你记得哪些课会秒没，也记得光标在绿区里晃的样子。\n\n这一次，你提前打开了页面。',
+      choices: [
+        { t: '按记忆抢', mini: 'qiangke', special: () => ({ reply: '你点下“抢”的时候，手没有上一次那么抖。\n\n页面卡了三秒。' }), hint: '（小游戏：公选 / 体育分开抢）' },
+        { t: '不抢了，随缘', e: { 心态: 2 }, r: '你关掉页面。\n\n课表空着，但你记得上一次抢到的那门课，其实也没去上几节。' },
+        { t: '帮室友一起抢', e: { 圈子: 3, 体力: -2 }, r: '你帮室友抢了一门。\n\n他说“义父”。你笑了一下。\n\n上一次，你是一个人抢的。' },
+      ],
+    },
+    {
       id: 'l2_night', title: '这一次', tag: '奶龙', order: 5.0,
       cond: p => p.life === 2,
-      text: '熄灯后，你躺在床上，听着室友的呼吸声。\n\n你想起第一段人生里，你从来没有告诉过他。\n\n这一次，你想勇敢一点。\n\n但你也害怕，说出口之后，连朋友都做不成。',
+      text: '熄灯后，你躺在床上，听着室友的呼吸声。\n\n你想起上一次，你从来没有告诉过他。\n\n这一次，你想勇敢一点。\n\n但你也害怕，说出口之后，连朋友都做不成。',
       choices: [
         { t: '在备忘录里写下“这次要告诉他”', e: { 心态: 2 }, special: () => ({ reply: '你打完这行字，看了很久。\n\n没有删。\n\n你把手机放在枕边，闭上眼。\n\n这一次，你想试试。', courage: 2 }) },
         { t: '告诉自己“先做朋友就好”', e: { 心态: 3 }, r: '你对自己说，能重新见到他，已经很好了。\n\n不要贪心。\n\n你翻了个身，慢慢睡着。' },
@@ -2643,19 +2695,29 @@ const LIFE2_EVENTS = {
       ],
     },
     {
+      id: 'l2_rain', title: '一把伞', tag: '奶龙', order: 5.3,
+      cond: p => p.life === 2,
+      text: '下雨了。你站在教学楼门口。\n\n他撑着伞走过来，说“走啊”。\n\n上一次，你在这里等了很久，最后自己淋回去了。',
+      choices: [
+        { t: '走进伞下', e: { 心态: 4 }, special: () => ({ reply: '伞不大。你们的肩膀偶尔碰到。\n\n他往你这边偏了偏，说“你别淋着”。\n\n你“嗯”了一声，没敢动。', bond: 3 }) },
+        { t: '说“我等雨停”', e: { 心态: -1 }, special: () => ({ reply: '他说“行吧”，撑着伞走了。\n\n你站在门口，看着雨。\n\n过了一会儿，他又回来了，手里多了一把伞。\n\n“拿着。”他说。', bond: 2 }) },
+        { t: '把伞推给他', e: { 心态: 2 }, special: () => ({ reply: '你说“你打吧，我跑回去”。\n\n他看了你一眼，把伞塞到你手里。\n\n“你跑什么跑。”他说。\n\n然后他自己跑进了雨里。', bond: 2 }) },
+      ],
+    },
+    {
       id: 'l2_game', title: '这次我会了', tag: '奶龙', forced: true, order: 6.3,
       cond: p => p.life === 2,
-      text: '他问你：“打三角洲吗？今晚。”\n\n你其实已经会了。第一段人生里，你练了很久。\n\n但你现在只是一个刚军训完的新生。',
+      text: '他问你：“打三角洲吗？今晚。”\n\n你其实已经会了。你记得自己练了很久。\n\n但你现在只是一个刚军训完的新生。',
       choices: [
         { t: '“我练过一点，可以跟你。”', e: { 心态: 4 }, special: () => ({ reply: '他有点意外：“你玩过？”\n\n“看过一点。”你说。\n\n那天晚上，你跟着他冲了两把。\n\n他死了两次，你把他拉起来。\n\n“可以啊。”他说。\n\n你听见自己的心跳，比枪声还响。', bond: 4, courage: 1, memory: 'l2_game' }) },
-        { t: '“我不太会，你带带我。”', e: { 心态: 3 }, special: () => ({ reply: '他说“没事，跟着我”。\n\n你想起第一段人生里，他也说过这句话。\n\n这一次，你没有紧张得发抖。\n\n你只是安静地跟在他后面。', bond: 3, memory: 'l2_game' }) },
+        { t: '“我不太会，你带带我。”', e: { 心态: 3 }, special: () => ({ reply: '他说“没事，跟着我”。\n\n你想起上一次，他也说过这句话。\n\n这一次，你没有紧张得发抖。\n\n你只是安静地跟在他后面。', bond: 3, memory: 'l2_game' }) },
         { t: '“今晚有事。”', e: { 心态: -2 }, special: () => ({ reply: '你说了“有事”。\n\n他说“行吧，下次”。\n\n你回到宿舍，打开游戏，一个人打了很久。\n\n你没有告诉他。', bond: -1 }) },
       ],
     },
     {
       id: 'l2_wait', title: '秒回', tag: '奶龙', order: 5.0,
       cond: p => p.life === 2,
-      text: '他回消息很快。\n\n你发一句，他几乎秒回。\n\n你反而有点不习惯。第一段人生里，你总是等。\n\n现在手机一亮，你知道是他。',
+      text: '他回消息很快。\n\n你发一句，他几乎秒回。\n\n你反而有点不习惯。你记得自己总是等。\n\n现在手机一亮，你知道是他。',
       choices: [
         { t: '正常回', e: { 心态: 3 }, special: () => ({ reply: '你回了一个表情包。\n\n他回了一个更好笑的。\n\n你们来来回回发了十几条。\n\n最后他说“睡了，晚安”。\n\n你看着“晚安”两个字，笑了一下。', bond: 2 }) },
         { t: '问他“你怎么回这么快”', e: { 心态: 2 }, special: () => ({ reply: '他回：“刚好在看手机。”\n\n过了一会儿，又补了一句：“怎么，嫌快？”\n\n你说“没有”。\n\n他说“那就行”。\n\n你把这两句话看了两遍。', bond: 2 }) },
@@ -2681,7 +2743,7 @@ const LIFE2_EVENTS = {
       cond: p => p.life === 2,
       text: '他又叫你去宿舍看他打游戏。\n\n这一次，你坐在他旁边。\n\n他打到一半，忽然回头，正好撞上你的视线。\n\n“你看我干嘛？”',
       choices: [
-        { t: '“看你打得好。”', e: { 心态: 3 }, special: () => ({ reply: '他挑了下眉：“那你多看会儿。”\n\n他转回去继续打，耳朵有点红。\n\n你看着他的后脑勺，笑了。\n\n这一次，你没有躲。', bond: 3, memory: 'l2_face' }) },
+        { t: '“看你打得好。”', e: { 心态: 3 }, special: () => ({ reply: '他挑了下眉：“那你多看会儿。”\n\n他转回去继续打，耳朵有点红。\n\n你看着他的后脑勺，笑了。\n\n你没有低头。屏幕里的人在跑，你听见自己的呼吸。\n\n这一次，你没有躲。', bond: 3, memory: 'l2_face' }) },
         { t: '“没什么。”低头看屏幕', e: { 心态: 1 }, special: () => ({ reply: '你低下头，假装在看游戏。\n\n他“哦”了一声，转回去。\n\n过了一会儿，他把耳机分给你一只。\n\n“听脚步。”他说。\n\n你戴上耳机，听见自己的心跳。', bond: 2, memory: 'l2_face' }) },
         { t: '“你好看。”', e: { 心态: 4 }, special: () => ({ reply: '他愣了一下。\n\n“你有病吧。”他说。\n\n但他笑了，耳朵更红了。\n\n你也笑。\n\n那天晚上，他打得很差，死了很多次。', bond: 5, courage: 1, memory: 'l2_face' }) },
       ],
@@ -2691,7 +2753,7 @@ const LIFE2_EVENTS = {
       cond: p => p.life === 2,
       text: '你攒钱买了他提过的东西。\n\n这一次，他拆开了。\n\n“你怎么知道我想要这个？”\n\n他把它放在桌上，拍了张照。',
       choices: [
-        { t: '“你上次说过。”', e: { 心态: 5 }, special: () => ({ reply: '他想了想：“我说过吗？”\n\n“说过。”你说。\n\n他笑了：“那你记性真好。”\n\n你看着他把它摆好，心里很满。\n\n这一次，他没有把它放在桌角。', bond: 4, memory: 'l2_gift' }) },
+        { t: '“你上次说过。”', e: { 心态: 5 }, special: () => ({ reply: '他想了想：“我说过吗？”\n\n“说过。”你说。\n\n他笑了：“那你记性真好。”\n\n他把它摆在显示器旁边。\n\n你看见那个位置，心里软了一下。\n\n这一次，他没有把它放在桌角。', bond: 4, memory: 'l2_gift' }) },
         { t: '“猜的。”', e: { 心态: 3 }, special: () => ({ reply: '他说“猜得挺准”。\n\n然后他从抽屉里翻出一个东西，递给你。\n\n“给你的。”\n\n你愣住了。\n\n“上次你帮我带水，一直没谢你。”他说。', bond: 3, memory: 'l2_gift' }) },
         { t: '“不用回礼。”', e: { 心态: 2 }, special: () => ({ reply: '你说“不用回礼”。\n\n他看了你一眼：“我也没说要回啊。”\n\n但他还是请你吃了饭。\n\n食堂里很吵，你只听见自己的心跳。', bond: 2, memory: 'l2_gift' }) },
       ],
@@ -2711,7 +2773,7 @@ const LIFE2_EVENTS = {
       cond: p => p.life === 2,
       text: '他和室友在食堂吃饭，笑得很大声。\n\n你端着盘子站在门口。\n\n他看见你，朝你招手：“过来啊，这边有座。”',
       choices: [
-        { t: '走过去', e: { 心态: 4, 圈子: 3 }, special: () => ({ reply: '你在他旁边坐下。\n\n他的室友往旁边挪了挪，给你腾地方。\n\n“这是我跟你说过的那个。”他说。\n\n你愣了一下。\n\n原来他跟室友提过你。', bond: 2, memory: 'l2_seat' }) },
+        { t: '走过去', e: { 心态: 4, 圈子: 3 }, special: () => ({ reply: '你在他旁边坐下。\n\n他的室友往旁边挪了挪，说“哦，就是你啊”。\n\n你愣了一下。\n\n“这是我跟你说过的那个。”他说。\n\n原来他跟室友提过你。', bond: 2, memory: 'l2_seat' }) },
         { t: '说“我打包了”', e: { 心态: -1 }, r: '你说“我打包了”。\n\n他“哦”了一声，说“那下次”。\n\n你拎着饭回宿舍。\n\n这一次，你有点后悔。' },
         { t: '远远看着，没过去', e: { 心态: -2 }, r: '你转身找了个角落坐下。\n\n吃到一半，他发消息问“你不是来了吗”。\n\n你说“人太多了”。\n\n他说“下次坐一起”。' },
       ],
@@ -2720,6 +2782,26 @@ const LIFE2_EVENTS = {
 
   /* ---------------- 大二 · 春夏 ---------------- */
   3: [
+    {
+      id: 'l2_library', title: '闭馆之前', tag: '奶龙', order: 5.1,
+      cond: p => p.life === 2,
+      text: '你们在图书馆坐到闭馆。\n\n他趴在桌上睡着了。\n\n你看着他趴在桌上的后脑勺，想起上一次，你连他的后脑勺都不敢看太久。',
+      choices: [
+        { t: '把外套给他披上', e: { 心态: 4 }, special: () => ({ reply: '你把外套轻轻搭在他背上。\n\n他动了一下，没醒。\n\n闭馆音乐响了。你坐在旁边，等到最后一首放完。', bond: 2 }) },
+        { t: '叫醒他', e: { 心态: 2 }, special: () => ({ reply: '你敲了敲桌子。\n\n他抬起头，头发压得有点乱。\n\n“几点了？”他问。\n\n“闭馆了。”你说。\n\n他“啊”了一声，开始收拾东西。', bond: 1 }) },
+        { t: '拍一张他睡着的样子', e: { 心态: 3 }, special: () => ({ reply: '你举起手机，又放下。\n\n最后只拍了一张窗外的树。\n\n他没有醒。', bond: 1 }) },
+      ],
+    },
+    {
+      id: 'l2_roommate', title: '他的室友', tag: '朋友', order: 5.3,
+      cond: p => p.life === 2,
+      text: '阿泽在楼道里叫住你：“晚上一起吃饭？奶龙也来。”\n\n你记得上一次，你站在他们旁边，筷子一直没动。',
+      choices: [
+        { t: '去', e: { 心态: 4, 圈子: 2 }, special: () => ({ reply: '你坐在他们中间。\n\n阿泽给你递了一双筷子，说“别客气”。\n\n奶龙在旁边笑。\n\n这一次，没有人让你觉得自己是多余的。', bond: 2 }) },
+        { t: '说“我有事”', e: { 心态: -1 }, special: () => ({ reply: '你说“我有事”。\n\n阿泽“哦”了一声。\n\n晚上你路过食堂，看到他们那一桌。\n\n你没有进去。', bond: -1 }) },
+        { t: '问“他真去吗”', e: { 心态: 1 }, special: () => ({ reply: '阿泽看了你一眼，笑了：“你去他不就去了。”\n\n你愣了一下。\n\n“开玩笑的。”他说，“来吧。”', bond: 1 }) },
+      ],
+    },
     {
       id: 'l2_stage2', title: '他看见你', tag: '奶龙', forced: true, order: 6.1,
       cond: p => p.life === 2,
@@ -2736,13 +2818,14 @@ const LIFE2_EVENTS = {
       text: '你生日那天，他提前订了蛋糕。\n\n宿舍熄灯之后，他端着蛋糕进来，上面插着一根蜡烛。\n\n“许个愿。”\n\n你看着他，突然不知道该许什么。',
       choices: [
         { t: '许“希望这四年长一点”', e: { 心态: 6 }, special: () => ({ reply: '你闭上眼。\n\n再睁开的时候，他正看着你。\n\n“许了什么？”他问。\n\n“不能说。”你说。\n\n“行吧。”他笑了一下，把蛋糕往你面前推了推。', bond: 4, memory: 'l2_birthday' }) },
-        { t: '许“希望他一直在”', e: { 心态: 5 }, special: () => ({ reply: '你闭上眼，在心里说：希望他一直在。\n\n睁开眼的时候，他正低头点蜡烛。\n\n火光映在他脸上。\n\n你突然有点想哭。', bond: 5, memory: 'l2_birthday' }) },
+        { t: '许“希望他一直在”', e: { 心态: 5 }, special: () => ({ reply: '你闭上眼，在心里说：希望他一直在。\n\n睁开眼的时候，他正低头点蜡烛。\n\n火光映在他脸上。\n\n你低下头，假装在许愿。', bond: 5, memory: 'l2_birthday' }) },
         { t: '吹灭蜡烛，抱他一下', e: { 心态: 6 }, special: () => ({ reply: '你吹灭蜡烛，伸手抱了他一下。\n\n他愣了一下，然后拍了拍你的背。\n\n“生日快乐。”他说。\n\n你在他肩膀上点了点头。\n\n这一次，你没有偷偷哭。', bond: 5, courage: 1, memory: 'l2_birthday' }) },
       ],
     },
     {
       id: 'l2_confess', title: '说出口', tag: '奶龙', forced: true, order: 6.5,
       cond: p => p.life === 2 && !p.confessed && !p.route,
+      quoteFull: '我喜欢你，所以希望你被簇拥包围，所以希望你走的路，繁华盛开，人生鼎沸。',
       text: '你约他在北湖边上。\n\n晚上的风很凉，湖面有灯。\n\n你在心里练了很多遍，真正开口的时候，声音还是有点抖。\n\n你不敢看他的眼睛。\n\n“我想跟你说一件事。你不用现在回答我。”\n\n他看着你，没有说话。\n\n你知道，你们之间大概不会有那种可能。\n\n你也知道，说出口之后，他可能再也不会理你。\n\n可你还是想让他知道——你只是很喜欢他，没有别的。',
       choices: [
         {
@@ -2791,11 +2874,21 @@ const LIFE2_EVENTS = {
   /* ---------------- 大三 · 秋冬 ---------------- */
   4: [
     {
+      id: 'l2_night_shift', title: '又是静园D', tag: '生活', forced: true, order: 6.7,
+      cond: p => p.life === 2 && HORROR_ON,
+      text: '勤工助学群里又发了静园D夜班。\n\n你记得那盏灯，记得走廊尽头的脚步声，记得六点。\n\n你也记得，上一次你活着出来了。',
+      choices: [
+        { t: '去值班', mini: 'night', special: () => ({ reply: '你领了手电和对讲机，走进静园D。\n\n楼道里很安静。\n\n你好像知道哪一扇门会响。' }), hint: '（小游戏：看监控、管电量、关门，活到六点）' },
+        { t: '这次不去了', e: { 心态: 2 }, r: '你把报名表关掉。\n\n晚上你在宿舍打游戏。群里有人说，D栋的灯又亮了。\n\n你没有抬头。' },
+        { t: '推荐室友去', e: { 圈子: 3, 心态: 1 }, r: '室友去了。第二天，他顶着黑眼圈回来，说“再也不去了”。\n\n你给他倒了杯水。' },
+      ],
+    },
+    {
       id: 'l2_friend_after', title: '还是朋友', tag: '奶龙', forced: true, order: 6.0,
       cond: p => p.life === 2 && p.route === 'friend',
       text: '第二天，他像往常一样叫你吃饭。\n\n好像昨晚什么都没有发生。\n\n但你知道，有些东西不一样了。',
       choices: [
-        { t: '自然地坐过去', e: { 心态: 5 }, special: () => ({ reply: '你把盘子放在他对面。\n\n“今天吃什么？”他问。\n\n“都行。”你说。\n\n他笑了一下，把自己碗里的肉夹给你。\n\n“多吃点。”\n\n你低头吃饭，眼睛有点热。', bond: 2 }) },
+        { t: '自然地坐过去', e: { 心态: 5 }, special: () => ({ reply: '你把盘子放在他对面。\n\n“今天吃什么？”他问。\n\n“都行。”你说。\n\n他笑了一下，把自己碗里的肉夹给你。\n\n“多吃点。”\n\n你低头吃饭，没敢看他。', bond: 2 }) },
         { t: '先道个歉', e: { 心态: 2 }, special: () => ({ reply: '“昨天……对不起。”你说。\n\n他放下筷子：“你道什么歉？”\n\n“让你为难了。”\n\n“没有。”他说，“我说了，你没有做错什么。”\n\n他看了你一眼，又补了一句：“别老这样。”', bond: 1 }) },
         { t: '问他“你会不会觉得奇怪”', e: { 心态: 3 }, special: () => ({ reply: '他想了想，说：“有一点。”\n\n你心里一沉。\n\n“但不是你想的那种。”他说，“我只是不知道怎么回。”\n\n“现在呢？”你问。\n\n“现在知道了。”他低头扒饭，“吃饭。”', bond: 2 }) },
       ],
@@ -2835,12 +2928,22 @@ const LIFE2_EVENTS = {
   /* ---------------- 大三 · 春夏 ---------------- */
   5: [
     {
+      id: 'l2_newyear', title: '新年快乐', tag: '奶龙', order: 5.1,
+      cond: p => p.life === 2,
+      text: '跨年那天，手机在零点前亮了。\n\n是他：“新年快乐。”\n\n上一次，你等到零点，最后只发了一个表情包。',
+      choices: [
+        { t: '回“新年快乐”', e: { 心态: 4 }, special: () => ({ reply: '你回“新年快乐”。\n\n他又发：“明年也一起。”\n\n你看着这几个字，很久没有动。\n\n最后你回了一个“好”。', bond: 2 }) },
+        { t: '给他打电话', e: { 心态: 5 }, special: () => ({ reply: '电话响了两声就接了。\n\n“喂？”他的声音有点困。\n\n“新年快乐。”你说。\n\n“新年快乐。”他说。\n\n你们沉默了一会儿，谁也没挂。', bond: 3, courage: 1 }) },
+        { t: '说“我在等你的消息”', e: { 心态: 3 }, special: () => ({ reply: '发出去之后，你有点后悔。\n\n他回：“那我没让你等太久吧。”\n\n你看着这句话，笑了。', bond: 2 }) },
+      ],
+    },
+    {
       id: 'l2_care', title: '不用一直这样', tag: '奶龙', order: 5.2,
       cond: p => p.life === 2 && p.route === 'friend',
       text: '你习惯了给他带水、带饭、占座。\n\n有一天，他把水递回给你。\n\n“你也喝。”他说，“别老是我。”',
       choices: [
         { t: '接过来', e: { 心态: 4 }, special: () => ({ reply: '你接过来，喝了一口。\n\n“以后我帮你带。”他说。\n\n“不用。”你说。\n\n“我说了算。”他说。\n\n你看着他，突然不知道说什么。', bond: 3 }) },
-        { t: '说“我愿意”', e: { 心态: 3 }, special: () => ({ reply: '“我愿意。”你说。\n\n他看了你一眼：“我知道你愿意。”\n\n“但我也想对你好。”他说。\n\n你低下头，眼睛有点热。', bond: 2 }) },
+        { t: '说“我愿意”', e: { 心态: 3 }, special: () => ({ reply: '“我愿意。”你说。\n\n他看了你一眼：“我知道你愿意。”\n\n“但我也想对你好。”他说。\n\n你把杯子握紧了一点。', bond: 2 }) },
         { t: '开玩笑说“那你请我吃饭”', e: { 心态: 3, 圈子: 1 }, special: () => ({ reply: '“那你请我吃饭。”你说。\n\n“行。”他说，“想吃什么？”\n\n你想了想，说“食堂”。\n\n“没出息。”他笑了。\n\n但那天他点了很多菜。', bond: 2 }) },
       ],
     },
@@ -2849,7 +2952,7 @@ const LIFE2_EVENTS = {
       cond: p => p.life === 2 && p.route === 'friend',
       text: '你几天没见到他。\n\n你忍着没发消息，怕打扰他。\n\n第三天晚上，他先发来一句：“你最近怎么消失了？”',
       choices: [
-        { t: '“怕你忙。”', e: { 心态: 4 }, special: () => ({ reply: '他回：“忙归忙，回你消息的时间还是有的。”\n\n你看着这句话，眼睛有点热。\n\n“以后别消失了。”他又发了一条。\n\n你说“好”。', bond: 3 }) },
+        { t: '“怕你忙。”', e: { 心态: 4 }, special: () => ({ reply: '他回：“忙归忙，回你消息的时间还是有的。”\n\n你看着这句话，眼睛有点热。\n\n你把手机扣在胸口，又拿起来看了一遍。\n\n“以后别消失了。”他又发了一条。\n\n你说“好”。', bond: 3 }) },
         { t: '“我这就来找你。”', e: { 心态: 4, 体力: -2 }, special: () => ({ reply: '你穿了外套就下楼。\n\n他站在宿舍楼下，手里拎着两瓶水。\n\n“给你的。”他说。\n\n你接过来，发现是你常喝的那个牌子。', bond: 3, memory: 'l2_low' }) },
         { t: '“在忙。”', e: { 心态: -2 }, special: () => ({ reply: '你回了“在忙”。\n\n他回了一个“哦”。\n\n你把手机放在桌上，过了一会儿又拿起来。\n\n他没有再发。', bond: -2 }) },
       ],
@@ -2859,7 +2962,7 @@ const LIFE2_EVENTS = {
       cond: p => p.life === 2 && p.route === 'friend',
       text: '保研结果出来。\n\n你和他都拿到了。\n\n他站在公告栏前，回头找你。\n\n“你也上了？”\n\n你点头。他笑起来，比他自己保研还高兴。',
       choices: [
-        { t: '留在本校，和他一起', e: { 心态: 6 }, special: p => { p.flags.l2SameSchool = true; return { reply: '“那以后还能一起吃饭。”他说。\n\n“嗯。”你说。\n\n“你别光嗯。”他说。\n\n“好。”你说。\n\n他笑了，拍了一下你的肩。\n\n那一刻，你觉得四年没有白过。', bond: 3, memory: 'l2_baoyan' }; } },
+        { t: '留在本校，和他一起', e: { 心态: 6 }, special: p => { p.flags.l2SameSchool = true; return { reply: '“那以后还能一起吃饭。”他说。\n\n“嗯。”你说。\n\n“你别光嗯。”他说。\n\n“好。”你说。\n\n他笑了，拍了一下你的肩。\n\n你看着公告栏上的两个名字，站了很久。\n\n那一刻，你觉得四年没有白过。', bond: 3, memory: 'l2_baoyan' }; } },
         { t: '去更好的学校，但约好常联系', e: { 心态: 4 }, special: () => ({ reply: '“我想去试试另一个学校。”你说。\n\n他沉默了一下，说“挺好的”。\n\n“以后我去找你。”他说。\n\n“好。”你说。\n\n你们都没有提“以后”有多远。', bond: 2, memory: 'l2_baoyan' }) },
         { t: '问他想去哪', e: { 心态: 4 }, special: () => ({ reply: '“你想去哪？”你问。\n\n“还没想好。”他说。\n\n“那你想好了告诉我。”\n\n他看了你一眼：“告诉你干嘛？”\n\n“我好跟你去。”你说。\n\n他愣了一下，笑了：“行。”', bond: 3, memory: 'l2_baoyan' }) },
       ],
@@ -2870,7 +2973,7 @@ const LIFE2_EVENTS = {
       text: '你看到他和一群人从教学楼出来。\n\n他笑得很开心。\n\n你站在台阶上，不知道该不该过去。\n\n他看见你了。\n\n但他只是点了一下头。',
       choices: [
         { t: '走过去，假装没事', e: { 心态: -3 }, r: '你走过去，说“嗨”。\n\n他说“嗨”。\n\n然后就没有然后了。\n\n你站了一会儿，说“我先走了”。\n\n他说“好”。' },
-        { t: '远远看着，等他们走', e: { 心态: -2 }, r: '你在台阶上站了很久。\n\n风把他们的笑声吹过来。\n\n你想起第一段人生里，你也是这样看着他的。\n\n原来有些事，重来一次也一样。' },
+        { t: '远远看着，等他们走', e: { 心态: -2 }, r: '你在台阶上站了很久。\n\n风把他们的笑声吹过来。\n\n你想起上一次，你也是这样看着他的。\n\n你把外套拉紧了一点。风从楼道里穿过去。\n\n原来有些事，重来一次也一样。' },
         { t: '转身走', e: { 心态: -1 }, r: '你转身走进楼里。\n\n玻璃门上映出你的脸。\n\n你突然觉得，自己有点陌生。' },
       ],
     },
@@ -2925,6 +3028,7 @@ const LIFE2_EVENTS = {
     {
       id: 'l2_last', title: '最后一晚', tag: '奶龙', forced: true, order: 6.1,
       cond: p => p.life === 2,
+      quoteFull: '在这世间，你在我心里。',
       text: '毕业前最后一晚。\n\n北湖的灯还亮着。\n\n他站在你旁边，说：“这四年，谢谢你。”',
       choices: p => {
         if (p.route === 'friend') {
@@ -2985,26 +3089,26 @@ MEMORY_DEFS.push(
 
 const DREAM_ENDINGS = {
   dream_friend: {
-    tag: '第二段', title: '好友线 · 一起保研',
-    desc: '你说了。他没有走。\n\n你们一起保研，一起吃饭，一起在北湖边走到很晚。他知道你喜欢他，也知道你不会再要求更多。\n\n你对他很好，他也对你好。你们不是恋人，但你想，这样已经够了。\n\n梦里的最后一天，他站在毕业照里，离你很近。',
-    quote: '你终于把那句话说了出来。虽然只是在梦里。',
+    tag: '毕业', title: '一起保研',
+    desc: '你说了。他没有走。\n\n你们一起保研，一起吃饭，一起在北湖边走到很晚。他知道你喜欢他，也知道你不会再要求更多。\n\n你对他很好，他也对你好。你们不是恋人，但你想，这样已经够了。\n\n最后一天，他站在毕业照里，离你很近。',
+    quote: '你终于把那句话说了出来。',
   },
   dream_rift: {
-    tag: '第二段', title: '隔阂线 · 渐渐走远',
-    desc: '你说了。他没有骂你，也没有笑你。\n\n他只是说，需要一点时间。\n\n后来，他回消息越来越慢。你们在走廊里点头，在食堂里错开。\n\n你远远看着他，像第一段人生里一样。\n\n原来重来一次，也不一定会更好。',
+    tag: '毕业', title: '渐渐走远',
+    desc: '你说了。他没有骂你，也没有笑你。\n\n他只是说，需要一点时间。\n\n后来，他回消息越来越慢。你们在走廊里点头，在食堂里错开。\n\n你远远看着他，像上一次一样。\n\n你把外套拉紧了一点。天已经黑了。',
     quote: '有些人，你靠近一步，他就退后一步。',
   },
   dream_plain: {
-    tag: '第二段', title: '普通线 · 还是没说',
+    tag: '毕业', title: '还是没说',
     desc: '你几次想开口，最后都咽了回去。\n\n你们还是朋友，还是每天见面。\n\n毕业那天，你站在人群里，看着他被簇拥着拍照。\n\n你想起北湖边那个晚上。\n\n你差一点就说了。',
-    quote: '梦里你也没说。醒来之后，你连梦里都没有说。',
+    quote: '你几次想开口，最后都咽了回去。',
   },
 };
 
 const WAKE_ENDING = {
   tag: '终章', title: '梦醒',
   desc: '你醒的时候，天还没亮。\n\n枕头湿了一片。\n\n你抱住枕头，把脸埋进去，哭了很久。\n\n手机屏幕亮着，是三天前他发来的“毕业快乐”。\n\n你打了三个字，又删掉。\n\n窗外有蝉在叫，和四年前那个九月一样。',
-  quote: '你终于知道，最疼的不是他没有选你，是你从来没有让他知道。',
+  quote: '你没有告诉他。你只是把枕头抱得更紧了一点。',
 };
 
 </script>
@@ -3557,7 +3661,7 @@ function scheduleCouple(minSec, maxSec) {
   COUPLE_TIMER = setTimeout(spawnCouple, delay);
 }
 function canSpawnCouple() {
-  if (!S || ['start', 'end', 'wake', 'life1End', 'dreamGate', 'dreamFinale'].includes(S.phase)) return false;
+  if (!S || ['start', 'end', 'wake', 'life1End', 'dreamGate', 'dreamFinale', 'quote'].includes(S.phase)) return false;
   if (document.hidden) return false;
   const phone = document.getElementById('phoneModal');
   const modal = document.getElementById('modal');
@@ -4548,18 +4652,18 @@ const ACHIEVEMENTS = [
   { id: 'nightFail', name: '天亮之前', desc: '在静园D夜班被抓住了。', check: s => !!s.flags.nightFail },
   { id: 'friends3', name: '身边的人', desc: '认识了阿泽、小鹿和大鹏。', check: s => FRIEND_DEFS.every(f => hasFriend(s, f.id)) },
   { id: 'friend_best', name: '自己人', desc: '和身边的朋友，真的成了朋友。', check: s => FRIEND_DEFS.some(f => hasFriend(s, f.id) && s.friends[f.id].affinity >= 40) },
-  { id: 'life2', name: '第二段', desc: '你回到了军训那一天。', check: s => s.life === 2 },
+  { id: 'life2', name: '回到九月', desc: '你又回到了军训那一天。', check: s => s.life === 2 },
   { id: 'confess', name: '说出口', desc: '在梦里，你终于说了。', check: s => !!s.confessed },
   { id: 'dream_friend', name: '好友线', desc: '他理解了，你们成了朋友。', check: s => s.route === 'friend' },
   { id: 'dream_rift', name: '隔阂', desc: '你说了，但他慢慢走远了。', check: s => s.route === 'rift' },
   { id: 'dream_plain', name: '还是没说', desc: '梦里，你也没有说。', check: s => s.life === 2 && s.term >= 7 && s.route === 'plain' },
-  { id: 'wake', name: '梦醒', desc: '一个周目结束，枕头湿了。', check: s => s.wakeEnding === 'wake' },
-  { id: 'two_lives', name: '两段人生', desc: '完整走过一个周目。', check: s => !!s.wakeEnding },
+  { id: 'wake', name: '梦醒', desc: '你醒了过来，枕头是湿的。', check: s => s.wakeEnding === 'wake' },
+  { id: 'two_lives', name: '两段人生', desc: '你走完了两段人生。', check: s => !!s.wakeEnding },
   { id: 'l2_baoyan', name: '一起保研', desc: '梦里的你们，都保研了。', check: s => !!s.flags.l2BothBaoyan },
   { id: 'hug', name: '一个拥抱', desc: '生日那天，你要了一个拥抱。', check: s => s.memories.includes('birthday_hug') },
   { id: 'dorm_face', name: '侧脸', desc: '你偷看过他的侧脸。', check: s => s.memories.includes('dorm_face') },
   { id: 'stage_far', name: '台下', desc: '你在台下看过他发光。', check: s => s.memories.includes('stage_far') },
-  { id: 'l2_water', name: '这次我先递水', desc: '第二段，你先伸出了手。', check: s => s.memories.includes('l2_water') },
+  { id: 'l2_water', name: '这次我先递水', desc: '这一次，你先伸出了手。', check: s => s.memories.includes('l2_water') },
   { id: 'l2_confess_mem', name: '说出口的记忆', desc: '把那句话留在了梦里。', check: s => s.memories.includes('l2_confess') },
 ];
 
@@ -4630,11 +4734,11 @@ function openEndings() {
   const total = Object.keys(CAREER_ENDINGS).length + Object.keys(PAGE_ENDINGS).length + Object.keys(DREAM_ENDINGS).length + 1;
   openModal(`<div class="modal-head"><h3>🗂️ 结局图鉴</h3><button class="icon-btn" onclick="closeModal()">×</button></div>
     <div class="gallery-count"><b>${unlocked}</b> / ${total} 个结局</div>
-    <div class="side-title" style="margin-top:6px">事 业 结 局 · 第一段</div>
+    <div class="side-title" style="margin-top:6px">事 业 结 局</div>
     <div class="gallery-grid" style="grid-template-columns:1fr 1fr">${careerRows}</div>
-    <div class="side-title" style="margin-top:18px">那 一 页 · 第一段</div>
+    <div class="side-title" style="margin-top:18px">那 一 页</div>
     <div class="gallery-grid" style="grid-template-columns:1fr 1fr">${pageRows}</div>
-    <div class="side-title" style="margin-top:18px">第 二 段 · 梦</div>
+    <div class="side-title" style="margin-top:18px">其 他 结 局</div>
     <div class="gallery-grid" style="grid-template-columns:1fr 1fr">${dreamRows}</div>
     <div class="side-title" style="margin-top:18px">终 章</div>
     <div class="gallery-grid" style="grid-template-columns:1fr 1fr">${wakeRow}</div>`);
@@ -4662,16 +4766,15 @@ function computeScore() {
 function savedPhaseLabel(data) {
   if (!data) return '';
   const t = TERMS[data.term] || {};
-  const life = data.life === 2 ? '第二段' : '第一段';
-  if (data.phase === 'life1End') return '第一段 · 结束';
-  if (data.phase === 'dreamGate') return '梦的入口';
-  if (data.phase === 'dreamFinale') return '第二段 · 结束';
-  if (data.phase === 'wake' || data.phase === 'end') return '梦醒';
-  if (data.phase === 'graduation') return `${life} · 毕业去向`;
-  if (data.phase === 'finalChoice') return `${life} · 最后一件事`;
-  if (data.phase === 'major' || data.phase === 'majorResult') return `${life} · 专业确认`;
-  if (data.phase === 'termEnd') return `${life} · ${t.short || ''}结束`;
-  return `${life} · ${t.short || ''}`;
+  if (data.phase === 'life1End') return '毕业';
+  if (data.phase === 'dreamGate' || data.phase === 'quote') return '继续上次的故事';
+  if (data.phase === 'dreamFinale') return '毕业';
+  if (data.phase === 'wake' || data.phase === 'end') return '上次的结局';
+  if (data.phase === 'graduation') return '毕业去向';
+  if (data.phase === 'finalChoice') return '最后一件事';
+  if (data.phase === 'major' || data.phase === 'majorResult') return '专业确认';
+  if (data.phase === 'termEnd') return `${t.short || ''}结束`;
+  return t.short || '';
 }
 
 function formatSavedAt(ts) {
@@ -4686,7 +4789,8 @@ function formatSavedAt(ts) {
 
 function savedRunLabel(data) {
   if (!data) return '';
-  if (data.phase === 'end' || data.phase === 'wake') return '查看梦醒';
+  if (data.phase === 'end' || data.phase === 'wake') return '查看上次的结局';
+  if (data.phase === 'dreamGate') return '继续上次的故事';
   return '继续 · ' + savedPhaseLabel(data);
 }
 
@@ -4716,8 +4820,8 @@ function renderLife1End() {
     }).join('');
   return `<div class="card life1-end">
     <div class="end-hero">
-      <div class="end-kicker">LIFE ONE · 2026 — 2030</div>
-      <div class="end-title">第一段人生</div>
+      <div class="end-kicker">THE END · 2026 — 2030</div>
+      <div class="end-title">毕业</div>
       <div class="end-sub">你成为了 15212 分之 1。</div>
       <div class="end-sub" style="margin-top:6px;color:#7a5a00;">本局评价 <b style="font-size:18px;">${score.rank}</b> · ${score.score} 分</div>
     </div>
@@ -4754,7 +4858,7 @@ function renderLife1End() {
       <p>宿舍已经住了新生。北湖的鹅还在。你走到教学楼，第一反应还是看他的座位。</p>
       <p>那天风很大。春天迎面吹来的时候，你就站在他身后，好像春天正在把你推向他。</p>
       <p>你喜欢他，所以希望他被簇拥包围，希望他走的路繁华盛开，人生鼎沸。</p>
-      <p>你后悔的不是没有留住他，是从来没有让他知道。</p>
+      <p>你后来想过很多次，如果那天多说一句，会不会不一样。可你没有说。</p>
       <p>你站了很久，最后什么也没有说。</p>
     </div>
     <div class="end-box" style="margin-bottom:18px">
@@ -4782,7 +4886,7 @@ function enterDreamGate() {
 function renderDreamGate() {
   return `<div class="dream-screen">
     <div class="dream-inner">
-      <div class="dream-kicker">DREAM · 如果还能重来</div>
+      <div class="dream-quote">也许遗憾才是世间最常有的事情吧。<br>无论我如何加快脚步向你奔去，最后还是偏离了路线。</div>
       <div class="dream-line">你闭上眼睛。</div>
       <div class="dream-line dim">蝉鸣从很远的地方传来。</div>
       <div class="dream-line dim">九月的太阳，又晒在脸上。</div>
@@ -4822,6 +4926,7 @@ function startDream() {
   S.dreamEnding = null;
   S.route = null;
   S.confessed = false;
+  S.pendingQuote = null;
 
   S.stats = { ...(S.life1StartStats || S.stats) };
   S.stats.心态 = clamp(S.stats.心态 + 5, 0, 100);
@@ -4893,29 +4998,29 @@ function renderDreamFinale() {
   const key = 'dream_' + route;
   const e = DREAM_ENDINGS[key] || DREAM_ENDINGS.dream_plain;
   const crack = route === 'friend'
-    ? '你忽然想起，第一段人生里，他从来没有说过这些话。'
+    ? '你忽然想起，上一次，他好像没有说过这句话。'
     : route === 'rift'
-      ? '你忽然想起，第一段人生里，他至少还会回你消息。'
-      : '你忽然想起，第一段人生里，你也没有说。';
+      ? '你忽然想起，上一次，他至少还会回你消息。'
+      : '你忽然想起，上一次，你也没有说。';
   const life1Career = CAREER_ENDINGS[S.life1Career] || CAREER_ENDINGS.ordinary;
   const life1Page = PAGE_ENDINGS[S.life1Page] || PAGE_ENDINGS.unsent;
   return `<div class="card dream-finale">
-    <div class="tag friend">第二段 · 梦</div>
+    <div class="tag grad">毕业</div>
     <div class="title">${e.title}</div>
     <div class="end-quote" style="margin-top:4px">
       ${e.desc.replace(/\n/g, '<br>')}
       <div style="margin-top:14px;font-size:13.5px;color:#8a6a1a;">“${e.quote}”</div>
     </div>
     <div class="end-box" style="margin-top:16px">
-      <h4>梦的裂缝</h4>
+      <h4>你忽然想起</h4>
       <p>${crack}</p>
-      <p>第一段人生里，你去了 <b>${life1Career.title}</b>，那一页是 <b>${life1Page.title}</b>。</p>
-      <p>你开始分不清，哪一段才是真的。</p>
+      <p>上一次，你去了 <b>${life1Career.title}</b>，那一页是 <b>${life1Page.title}</b>。</p>
+      <p>你忽然觉得，这一切好像在哪里发生过。</p>
     </div>
     <div class="dream-call">
-      <div class="dream-call-title">闹钟响了。</div>
-      <div class="dream-call-sub">你好像听见宿舍楼下有人在喊集合。</div>
-      <button class="btn gold dream-btn" onclick="wakeUp()">醒过来</button>
+      <div class="dream-call-title">你好像听见宿舍楼下有人在喊集合。</div>
+      <div class="dream-call-sub">声音很远。</div>
+      <button class="btn gold dream-btn" onclick="wakeUp()">继续</button>
     </div>
   </div>`;
 }
@@ -4940,7 +5045,6 @@ function renderWake() {
   const dream = DREAM_ENDINGS['dream_' + route] || DREAM_ENDINGS.dream_plain;
   const life1Career = CAREER_ENDINGS[S.life1Career] || CAREER_ENDINGS.ordinary;
   const life1Page = PAGE_ENDINGS[S.life1Page] || PAGE_ENDINGS.unsent;
-  const score = S.life1Score || { rank: 'B', score: 0 };
   const routeLine = route === 'friend'
     ? '梦里，你说了。他没有走。你们一起保研，一起吃饭，一起在北湖边走到很晚。'
     : route === 'rift'
@@ -4952,9 +5056,9 @@ function renderWake() {
   }).join('');
   return `<div class="card wake-card">
     <div class="end-hero wake-hero">
-      <div class="end-kicker">THE END · 一个周目</div>
+      <div class="end-kicker">THE END</div>
       <div class="end-title">梦醒</div>
-      <div class="end-sub">枕头湿了一片。</div>
+      <div class="end-sub">宿舍里很安静。</div>
     </div>
     <div class="wake-text">
       ${e.desc.replace(/\n/g, '<br>')}
@@ -4967,24 +5071,18 @@ function renderWake() {
     </div>
     <div class="end-grid">
       <div class="end-box">
-        <h4>第一段人生</h4>
+        <h4>现实里</h4>
         <p>${life1Career.title}<br>${life1Page.title}</p>
       </div>
       <div class="end-box">
-        <h4>第二段人生</h4>
+        <h4>梦里</h4>
         <p>${dream.title}<br>${route === 'friend' ? '你们成了很好的朋友' : route === 'rift' ? '你们渐渐走远' : '你还是没有说'}</p>
       </div>
     </div>
-    <div class="end-box" style="margin-bottom:14px">
+    <div class="end-box" style="margin-bottom:18px">
       <h4>你留下的记忆</h4>
       <div class="mem-strip">${mems || '<span class="mem-chip">没有留下什么</span>'}</div>
       <div class="small">记忆会保存在这台设备上，下一次重开还能看到。</div>
-    </div>
-    <div class="end-box" style="margin-bottom:18px">
-      <h4>本局</h4>
-      <p>第一段评价 <b>${score.rank}</b> · ${score.score} 分<br>
-      第二段：${dream.title}<br>
-      一个周目，两段人生。</p>
     </div>
     <div class="btn-row">
       <button class="btn" onclick="restart()">再来一次</button>
@@ -5130,6 +5228,7 @@ function defaultState() {
     life1StartStats: null,
     dreamEnding: null,
     wakeEnding: null,
+    pendingQuote: null,
     savedAt: 0,
   };
 }
@@ -5193,6 +5292,7 @@ function hydrateRun(data) {
   s.route = (data && data.route) || null;
   s.confessed = !!(data && data.confessed);
   s.life1Seen = Array.isArray(data && data.life1Seen) ? data.life1Seen.slice() : [];
+  s.pendingQuote = (data && data.pendingQuote) || null;
   s.savedAt = (data && data.savedAt) || 0;
   s.friends = {};
   const savedFriends = (data && data.friends) || {};
@@ -5297,6 +5397,7 @@ function newAdmission() {
   S.life1StartStats = null;
   S.dreamEnding = null;
   S.wakeEnding = null;
+  S.pendingQuote = null;
   S.savedAt = 0;
 }
 function onNameInput(el) {
@@ -5394,6 +5495,9 @@ function buildQueue(term) {
   let list = ALL_EVENTS[term] || [];
   if (S.life === 2) {
     list = list.filter(e => !LIFE1_ONLY_IDS.has(e.id));
+    // 主角没有失忆：第一段经历过的事，第二段不再重播；
+    // 第二段用自己的事件接住选课、夜班等关键节点。
+    list = list.filter(e => !S.life1Seen.includes(e.id));
     list = [...list, ...(LIFE2_EVENTS[term] || [])];
   }
   const q = [];
@@ -5433,7 +5537,19 @@ function endTerm() {
   render();
   scrollTop();
 }
+function showQuote() {
+  if (!S.pendingQuote) { nextEvent(); return; }
+  S.phase = 'quote';
+  saveRun();
+  render();
+  scrollTop();
+}
+function continueFromQuote() {
+  S.pendingQuote = null;
+  nextEvent();
+}
 function nextEvent() {
+  S.pendingQuote = null;
   if (S.queue.length) {
     setCurrent(S.queue.shift());
     S.phase = 'event';
@@ -5567,6 +5683,7 @@ function choose(i) {
     effects: actualEffect, extraEffects: {}, reply,
     mini: c.mini || null,
   };
+  S.pendingQuote = ev.quoteFull || null;
   S.phase = 'reply';
   saveRun();
   render();
@@ -5705,7 +5822,7 @@ function refreshPhoneUnread() {
 function render() {
   refreshPhoneUnread();
   const start = S.phase === 'start';
-  const quiet = start || ['end', 'wake', 'life1End', 'dreamGate', 'dreamFinale'].includes(S.phase);
+  const quiet = start || ['end', 'wake', 'life1End', 'dreamGate', 'dreamFinale', 'quote'].includes(S.phase);
   if (quiet) {
     if (typeof hideCouple === 'function') hideCouple();
     if (typeof hideScare === 'function') hideScare();
@@ -5732,7 +5849,7 @@ function render() {
     return;
   }
 
-  const bare = S.phase === 'dreamGate' || S.phase === 'wake' || S.phase === 'end';
+  const bare = ['dreamGate', 'dreamFinale', 'wake', 'end', 'quote'].includes(S.phase);
   const layout = document.getElementById('layout');
   layout.classList.add('layout-game');
   layout.classList.toggle('layout-bare', bare);
@@ -5741,26 +5858,19 @@ function render() {
 }
 
 function renderHUD(start) {
+  if (S.phase === 'quote') return '';
   const brand = `<div class="brand">
     <span class="num">1 in 15212</span>
     <span class="name">北理人生模拟器</span>
     <span class="sub">BIT · LIANGXIANG</span>
   </div>`;
   if (start) return `<div class="hud">${brand}</div>`;
+  if (['wake', 'end', 'dreamGate', 'dreamFinale'].includes(S.phase)) return `<div class="hud">${brand}</div>`;
   const t = TERMS[S.term] || TERMS[0];
-  const isWake = S.phase === 'wake' || S.phase === 'end';
-  const isGate = S.phase === 'dreamGate';
-  const phasePill = isWake ? '梦醒' : isGate ? '梦的入口' : null;
-  const lifePill = phasePill
-    ? `<span class="pill gold">${phasePill}</span>`
-    : S.life === 2
-      ? `<span class="pill gold">第二段 · 梦</span>`
-      : `<span class="pill outline">第一段</span>`;
-  const termLabel = isWake ? '终章' : isGate ? '——' : t.label;
+  const termLabel = S.phase === 'life1End' ? '毕业' : t.label;
   return `<div class="hud">
     ${brand}
     <div class="hud-meta">
-      ${lifePill}
       <span class="pill">${termLabel}</span>
       <span class="pill outline">${escapeHtml(S.major || '信息科学技术类')}</span>
       <span>${escapeHtml(S.name)}</span>
@@ -5835,8 +5945,18 @@ function renderPhase() {
     case 'dreamFinale': return renderDreamFinale();
     case 'wake': return renderWake();
     case 'end': return renderWake();
+    case 'quote': return renderQuote();
     default: return '';
   }
+}
+
+function renderQuote() {
+  return `<div class="quote-screen">
+    <div class="quote-inner">
+      <div class="quote-text">“${escapeHtml(S.pendingQuote || '')}”</div>
+      <button class="quote-continue" onclick="continueFromQuote()">继 续</button>
+    </div>
+  </div>`;
 }
 
 function renderEvent() {
@@ -5847,12 +5967,12 @@ function renderEvent() {
   const valid = rawChoices.map((c, i) => ({ c, i })).filter(x => !x.c.cond || x.c.cond(S));
   const fallback = valid.length === 0;
   const list = fallback ? [{ c: { t: '沉默地继续' }, i: -1 }] : valid;
-  const deja = S.life === 2 && S.life1Seen.includes(ev.id)
-    ? `<div class="deja-vu">这段，你好像经历过一次。</div>` : '';
+  const quote = ev.quote
+    ? `<div class="event-quote">“${escapeHtml(ev.quote)}”</div>` : '';
   return `<div class="card">
     <div class="tag ${tagClass(ev.tag)}">${escapeHtml(ev.tag || '事件')}</div>
     <div class="title">${escapeHtml(ev.title)}</div>
-    ${deja}
+    ${quote}
     <div class="desc">${escapeHtml(text)}</div>
     <div class="choices">
       ${list.map(({ c, i }) => {
@@ -5879,13 +5999,14 @@ function renderReply() {
   const miniDone = last.mini && S.flags['miniDone_' + last.mini + '_' + S.term];
   const miniLabel = { delta: '上号 · 来一把三角洲', qiangke: '试试抢课手速', review: '制定期末复习计划', tice: '上场跑 1000 米', night: '去值夜班' }[last.mini] || '';
   const miniBtn = last.mini && !miniDone ? `<button class="btn gold" onclick="startMinigame('${last.mini}')">${miniLabel}</button>` : '';
+  const contFn = S.pendingQuote ? 'showQuote()' : 'nextEvent()';
   return `<div class="card">
     <div class="tag ${tagClass(last.ev.tag)}">${escapeHtml(last.ev.tag || '事件')}</div>
     <div class="title">${escapeHtml(last.ev.title)}</div>
     <div class="reply ${isNaiwa ? 'naiwa' : ''}">${escapeHtml(last.reply)}</div>
     <div class="effects">${effects}</div>
     <div class="btn-row">
-      <button class="btn" onclick="nextEvent()">继续</button>
+      <button class="btn" onclick="${contFn}">继续</button>
       ${miniBtn}
       ${canRest ? `<button class="btn gold" onclick="rest()">喘口气（剩余 ${left} / 4 次）</button>` : ''}
     </div>
@@ -5900,11 +6021,11 @@ function renderTermEnd() {
   const isDream = S.life === 2;
   const lines = S.diary.filter(d => (d.life || 1) === (S.life || 1) && d.term === S.term).map(d => `<p>${escapeHtml(d.text)}</p>`).join('');
   const isLast = S.term >= 7;
-  const nextLabel = isLast ? (isDream ? '梦的尽头' : '毕业去向') : '进入 ' + (TERMS[S.term + 1] || {}).label;
+  const nextLabel = isLast ? '毕业' : '进入 ' + (TERMS[S.term + 1] || {}).label;
   const nextFn = S.term === 1 ? 'startMajor()' : (isLast ? (isDream ? 'startDreamFinale()' : 'startGraduation()') : 'nextTerm()');
   const btnLabel = S.term === 1 ? '去专业确认' : nextLabel;
   return `<div class="card">
-    <div class="tag ${isDream ? 'friend' : ''}">${isDream ? '第二段 · 学期结算' : '学期结算'}</div>
+    <div class="tag">学期结算</div>
     <div class="title">${t.label} 结束</div>
     <div class="desc">体力 <b>${Math.round(s.体力)}</b> · 心态 <b>${Math.round(s.心态)}</b> · 绩点 <b>${s.绩点.toFixed(2)}</b> · 圈子 <b>${Math.round(s.圈子)}</b>${S.major ? `<br><span style="font-size:13px;color:var(--muted)">专业：${escapeHtml(S.major)}</span>` : ''}</div>
     ${s.绩点 < 2.80 ? `<div class="warn-box">⚠️ 学业预警：绩点 ${s.绩点.toFixed(2)} 低于毕业线 2.80。再这样下去，可能会延毕。</div>` : ''}
@@ -6315,10 +6436,14 @@ function openGallery() {
     <div class="small" style="margin-top:14px;">记忆保存在这台设备的浏览器里。清理浏览器数据会丢失。</div>`);
 }
 function openDiary() {
+  let lastLife = null;
   const rows = S.diary.map(d => {
-    const life = (d.life || 1) === 2 ? '第二段' : '第一段';
-    return `<div class="diary-row">
-      <span class="diary-life">${life}</span>
+    const life = d.life || 1;
+    const breakRow = life !== lastLife && life === 2
+      ? `<div class="diary-break">九月又来了。</div>`
+      : '';
+    lastLife = life;
+    return `${breakRow}<div class="diary-row">
       <span class="diary-text">${escapeHtml(d.text)}</span>
       <span class="diary-term">${TERMS[d.term] ? TERMS[d.term].short : ''}</span>
     </div>`;
