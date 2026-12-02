@@ -56,6 +56,11 @@ body::before{
 }
 button{font-family:inherit}
 .hidden{display:none !important}
+.fade-overlay{
+  position:fixed;inset:0;background:#000;z-index:200;opacity:0;pointer-events:none;
+  transition:opacity .42s ease;
+}
+.fade-overlay.show{opacity:1;pointer-events:auto}
 
 .app{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:26px 18px 90px}
 
@@ -232,6 +237,18 @@ button{font-family:inherit}
   font-family:inherit;transition:.18s;
 }
 .continue-hero:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(196,122,44,.32)}
+.continue-main{width:100%;max-width:320px;margin:6px auto 0;font-size:16px;padding:13px 24px;letter-spacing:2px}
+.dream-hint{font-size:11px;color:#8a6a1a;margin-top:9px;letter-spacing:1.5px}
+.life1-end{padding-bottom:110px}
+.continue-dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:55;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(247,243,232,0),rgba(247,243,232,.94) 38%,rgba(247,243,232,.98));
+  pointer-events:none;
+}
+.continue-dock .btn{pointer-events:auto;width:min(420px,100%);margin:0}
+.continue-dock-sub{font-size:10.5px;letter-spacing:1.5px;color:#9a8d72;pointer-events:none}
 .ch-ico{
   width:38px;height:38px;border-radius:50%;background:#4a3600;color:#ffe9a8;
   display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 auto;
@@ -351,11 +368,11 @@ button{font-family:inherit}
 .icon-btn:hover{color:var(--ink)}
 
 .phone-shell{
-  width:100%;max-width:420px;height:min(720px,88vh);background:#0b2a1e;border-radius:28px;
+  width:100%;max-width:420px;height:min(720px,88vh);background:#121212;border-radius:28px;
   padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pop .22s ease;
 }
 .phone-screen{width:100%;height:100%;background:#f0f4ee;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.chat-head{background:linear-gradient(160deg,#0e6b45,#084c30);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.chat-head{background:linear-gradient(160deg,#1c1c1c,#0d0d0d);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;flex:0 0 auto;border-bottom:1px solid rgba(242,201,76,.12)}
 .chat-head .av{width:36px;height:36px;border-radius:50%;background:#fff6cf;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}
 .chat-head .av img{width:100%;height:100%;object-fit:cover;transform:none}
 .chat-head .info{flex:1;min-width:0}
@@ -447,12 +464,29 @@ button{font-family:inherit}
 .dream-call-sub{font-size:12px;color:#8a6a1a;margin:8px 0 16px;line-height:1.8}
 .dream-call .btn{margin:4px}
 .dream-btn{min-width:170px}
+.quote-card{
+  min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:52px 30px;border-radius:18px;
+  background:linear-gradient(180deg,#121212,#050505);
+  color:#f4ecd6;border:1px solid rgba(255,255,255,.06);
+  box-shadow:var(--shadow-lg);
+}
+.quote-card .quote-text{
+  font-family:var(--serif);font-size:24px;line-height:2.1;letter-spacing:1.5px;
+  max-width:640px;white-space:pre-wrap;color:#f4ecd6;
+}
+.quote-card .quote-continue{
+  margin-top:32px;background:none;border:1px solid rgba(244,236,214,.32);
+  color:#e8d9a8;border-radius:999px;padding:10px 26px;font-size:12px;
+  letter-spacing:3px;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.quote-card .quote-continue:hover{background:rgba(244,236,214,.08);border-color:rgba(244,236,214,.7)}
 .quote-screen{
   min-height:72vh;display:flex;align-items:center;justify-content:center;
   border-radius:24px;padding:60px 24px;text-align:center;
   background:
-    radial-gradient(700px 320px at 50% 0%,rgba(242,201,76,.10),transparent 70%),
-    linear-gradient(180deg,#0b1511,#060a08);
+    radial-gradient(700px 320px at 50% 0%,rgba(242,201,76,.08),transparent 70%),
+    linear-gradient(180deg,#0f0f0f,#050505);
   color:#f4ecd6;box-shadow:var(--shadow-lg);
   animation:fadeIn .35s ease both;
 }
@@ -473,8 +507,8 @@ button{font-family:inherit}
   min-height:68vh;display:flex;align-items:center;justify-content:center;
   border-radius:24px;padding:48px 24px;text-align:center;
   background:
-    radial-gradient(600px 300px at 50% 0%,rgba(242,201,76,.16),transparent 70%),
-    linear-gradient(180deg,#10261d,#0a1712);
+    radial-gradient(600px 300px at 50% 0%,rgba(242,201,76,.09),transparent 70%),
+    linear-gradient(180deg,#101010,#050505);
   color:#f4e9c6;box-shadow:var(--shadow-lg);
 }
 .dream-inner{max-width:520px}
@@ -564,6 +598,8 @@ button{font-family:inherit}
   .dream-quote{font-size:16px;line-height:2}
   .quote-screen{padding:40px 16px;min-height:60vh}
   .quote-text{font-size:19px;line-height:2}
+  .quote-card{padding:34px 18px;min-height:300px}
+  .quote-card .quote-text{font-size:18px;line-height:2}
   .dream-call{padding:18px 14px}
   .diary-row{grid-template-columns:1fr;gap:4px}
   .diary-term{display:none}
@@ -592,26 +628,26 @@ button{font-family:inherit}
 }
 
 /* ---------- 静园D · 夜班 ---------- */
-.night-card{background:#07110c;color:#d8e4dc;border:1px solid rgba(242,201,76,.18);max-width:560px}
+.night-card{background:#0d0d0d;color:#d8e4dc;border:1px solid rgba(242,201,76,.18);max-width:560px}
 .night-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
 .night-head h3{font-family:var(--serif);font-size:22px;color:#fff6d6;letter-spacing:2px}
 .night-hud{display:flex;justify-content:space-between;font-size:12px;color:#b9c9be}
 .night-hud b{color:var(--yellow);font-variant-numeric:tabular-nums}
 .night-bar{height:5px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin:8px 0 12px}
 .night-bar i{display:block;height:100%;background:linear-gradient(90deg,#3f9b6c,#f2c94c);transition:width .3s}
-.night-screen{position:relative;height:260px;border-radius:12px;overflow:hidden;background:#050b08;border:1px solid rgba(255,255,255,.08);margin-bottom:12px}
-.night-office{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#12261a,#040806 70%)}
-.night-door{position:absolute;left:50%;top:26px;transform:translateX(-50%);width:120px;height:170px;border:2px solid rgba(200,220,205,.15);border-radius:4px 4px 0 0;background:#020604;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;transition:.2s}
+.night-screen{position:relative;height:260px;border-radius:12px;overflow:hidden;background:#050505;border:1px solid rgba(255,255,255,.08);margin-bottom:12px}
+.night-office{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#1c1c1c,#050505 70%)}
+.night-door{position:absolute;left:50%;top:26px;transform:translateX(-50%);width:120px;height:170px;border:2px solid rgba(200,220,205,.15);border-radius:4px 4px 0 0;background:#050505;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;transition:.2s}
 .night-door.alert{border-color:rgba(181,68,47,.8);box-shadow:0 0 30px rgba(181,68,47,.35);background:rgba(60,10,8,.5)}
 .night-door-label{font-size:10.5px;color:#8fa498;letter-spacing:1px}
 .night-door.alert .night-door-label{color:#e07a5f;font-weight:700}
 .night-shadow{position:absolute;bottom:-4px;width:70px;height:120px;border-radius:35px 35px 0 0;background:#000;box-shadow:0 0 24px #000;animation:doorShadow 1s infinite alternate}
 @keyframes doorShadow{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.night-desk{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,#0b1a12,#06100b);border-top:1px solid rgba(255,255,255,.06)}
+.night-desk{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,#1a1a1a,#0a0a0a);border-top:1px solid rgba(255,255,255,.06)}
 .night-log{position:absolute;left:12px;bottom:12px;font-size:11.5px;color:#9fb3a5;letter-spacing:.5px}
-.night-cam{position:absolute;inset:0;background:#050b08}
+.night-cam{position:absolute;inset:0;background:#050505}
 .night-cam-name{position:absolute;top:10px;left:12px;z-index:2;font-size:11px;letter-spacing:2px;color:#cfe0d5;background:rgba(0,0,0,.4);padding:3px 8px;border-radius:4px}
-.night-cam-feed{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 55%,#173022,#040806 75%)}
+.night-cam-feed{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 55%,#202020,#050505 75%)}
 .night-cam-empty{font-size:12px;color:#6f8377;letter-spacing:1px}
 .night-ghost{width:80px;height:150px;border-radius:40px 40px 0 0;background:#000;box-shadow:0 0 30px rgba(0,0,0,.9);position:relative;animation:ghostFlicker 2.4s infinite}
 .night-ghost::before,.night-ghost::after{content:'';position:absolute;top:38px;width:9px;height:5px;border-radius:50%;background:#d8e4dc;opacity:.8}
@@ -671,7 +707,7 @@ body.shake{animation:shake .35s}
 .card::after{content:'1940';position:absolute;right:16px;bottom:8px;font-family:var(--serif);font-size:42px;letter-spacing:2px;color:rgba(11,107,67,.035);pointer-events:none}
 
 /* ---------- minigames ---------- */
-.modal-card.mg-card{background:#0e241b;color:#e9f2ea;border:1px solid rgba(242,201,76,.18);max-width:560px}
+.modal-card.mg-card{background:#121212;color:#e9f2ea;border:1px solid rgba(242,201,76,.18);max-width:560px}
 .mg-card .icon-btn{color:#cfe0d5}
 .mg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
 .mg-tag{font-size:10px;letter-spacing:2px;color:var(--yellow);font-weight:700;margin-bottom:5px}
@@ -790,6 +826,8 @@ body.shake{animation:shake .35s}
   <div id="modal" class="modal hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal()">
     <div id="modalCard" class="modal-card" onclick="event.stopPropagation()"></div>
   </div>
+
+  <div id="fadeOverlay" class="fade-overlay"></div>
 
   <div id="toast" class="toast"></div>
 
@@ -2309,6 +2347,7 @@ const HORROR_EVENTS = {
 DIARY[1].push(
   { text: '你存过他的照片。换手机的时候，你把它移了过去。你没有说。', cond: p => (p.life || 1) === 1 && !!p.flags.metNaiwa },
   { text: '你删掉了打好的那句话。屏幕上只剩一个光标。', cond: p => (p.life || 1) === 1 && p.bond >= 10 },
+  { text: '你远比表面上更喜欢他。但你没有说。', cond: p => (p.life || 1) === 1 && p.bond >= 10 },
   { text: '你有时候会想，如果那天没有接过那瓶水，后来会怎样。想完又觉得，还是不要。', cond: p => (p.life || 1) === 1 && p.bond >= 12 },
   { text: '你和他之间总是隔着几个人。你早就习惯了站在最外面。', cond: p => (p.life || 1) === 1 && p.bond >= 20 },
   { text: '你记得他不吃香菜。记得他喝水前会把瓶盖拧开再拧紧。你记得很多没用的事。', cond: p => (p.life || 1) === 1 && !!p.flags.metNaiwa },
@@ -2326,7 +2365,7 @@ const LIFE1_EVENTS = {
       id: 'l1_wait', title: '那天我一直在等', tag: '奶龙', forced: true, order: 6.2,
       cond: p => (p.life || 1) === 1,
       quoteFull: '那天我一直在等，手机一亮我都以为是你，可是后来天黑了。',
-      text: '那天你一直在等。\n\n手机放在桌上，屏幕一亮，你都以为是他。\n\n你点开，是班级群，是外卖，是运营商。\n\n后来天黑了。你把手机扣在桌上，又翻过来看了一眼。',
+      text: '手机放在桌上。屏幕一亮，你都以为是他。\n\n你点开，是班级群，是外卖，是运营商。\n\n你把手机扣在桌上，又翻过来看了一眼。',
       choices: [
         {
           t: '继续等，等到宿舍熄灯',
@@ -2352,7 +2391,7 @@ const LIFE1_EVENTS = {
       id: 'l1_seat', title: '他的座位', tag: '奶龙', order: 5.1,
       cond: p => (p.life || 1) === 1,
       quote: '面无表情的擦肩而过是假的，回头看你是真的。',
-      text: '进教室的时候，你第一反应是看他的座位。\n\n他在。他抬头，和你对上了眼。\n\n你立刻移开视线，假装在找后排的位置。',
+      text: '进班门的第一反应就是看他的座位，然后对视，眼神躲避。\n\n他在。他抬头，和你对上了眼。\n\n你立刻移开视线，假装在找后排的位置。',
       choices: [
         {
           t: '朝他点一下头',
@@ -2466,7 +2505,7 @@ const LIFE1_EVENTS = {
     {
       id: 'l1_gift', title: '敷衍的谢谢', tag: '奶龙', forced: true, order: 6.2,
       cond: p => (p.life || 1) === 1,
-      quote: '我并不奢望有一天能站在你身旁。我只是想让你知道，你的光芒曾照亮过我。',
+      quote: '我并不奢望有一天能站在你身旁，我只是想让你知道你的光芒，曾照亮过我，在这世间，你在我心里。',
       text: '你省了两个月的生活费，买了一个他提过的东西。\n\n他接过去，看了一眼，说“谢谢”。\n\n然后把它放在桌角，继续打游戏。\n\n你站在旁边，觉得自己应该说点什么。',
       choices: [
         {
@@ -2512,7 +2551,6 @@ const LIFE1_EVENTS = {
     {
       id: 'l1_cry', title: '被子里', tag: '奶龙', order: 5.0,
       cond: p => (p.life || 1) === 1,
-      quote: '那些忍住没去打扰你的瞬间，我比谁都疼。',
       text: '夜里熄灯之后，你把被子拉到头顶。\n\n你想起他今天和别人说笑的样子，眼泪突然就掉下来了。\n\n你不敢出声，怕室友听见。\n\n你只是很想他。想得心口发疼。\n\n你怕自己打扰他，怕自己成为负担。\n\n你把自己的喜欢藏得很好。藏到连自己都快信了。\n\n可喜欢他这件事，你从来没有觉得是错的。',
       choices: [
         {
@@ -2561,7 +2599,7 @@ const LIFE1_EVENTS = {
     {
       id: 'l1_nospeak', title: '忍住', tag: '奶龙', order: 5.0,
       cond: p => (p.life || 1) === 1,
-      quote: '我试着不去打扰你的生活。',
+      quote: '我试着不去打扰你的生活，你知道吗，那些忍住没去打扰你的瞬间，我比谁都疼。',
       text: '你几天没见到他了。\n\n你点开他的头像，又退出来。\n\n你打了一句“最近怎么没看到你”，删掉。\n\n你告诉自己，不要打扰他。',
       choices: [
         { t: '忍住，不发', e: { 心态: -2 }, special: () => ({ reply: '你把手机放在桌上，去做别的事。\n\n十分钟后，你又拿起来看了一眼。\n\n你打开他的对话框，又关掉。屏幕暗下去，映出你的脸。', courage: 1 }) },
@@ -2575,7 +2613,7 @@ const LIFE1_EVENTS = {
     {
       id: 'l1_far', title: '远处', tag: '奶龙', order: 5.0,
       cond: p => (p.life || 1) === 1,
-      quote: '也许遗憾才是世间最常有的事情吧。',
+      quote: '也许遗憾才是世间最常有的事情吧，无论我如何加快脚步向你奔去，但还是偏离了路线。最后，也没有找到与你有一丁点的交集。',
       text: '他保研了，越来越忙。\n\n你偶尔在实验室楼下看到他，和一群人在一起。\n\n你没有走过去。\n\n你想起大一那个夏天，他递给你一瓶水。',
       choices: [
         { t: '去说一句“恭喜”', reqCourage: 2, e: { 心态: 3 }, special: () => ({ reply: '你走过去，说“恭喜”。\n\n他抬头，笑了一下：“谢谢。”\n\n他身边的人看了你一眼。\n\n你说“那我先走了”。\n\n他说“好”。', bond: 1, courage: 1 }) },
@@ -2590,7 +2628,7 @@ const LIFE1_EVENTS = {
       id: 'l1_empty', title: '空座位', tag: '毕业', order: 5.0,
       cond: p => (p.life || 1) === 1,
       quote: '春风迎面吹来的时候，我就站在你身后，就好像，春天正在把你推向我。',
-      text: '大四的教室空了一半。\n\n你走进教室，第一反应还是看他的座位。\n\n座位是空的。\n\n窗外的树和四年前一样。你突然想起，春天迎面吹来的时候，你就站在他身后，好像春天正在把你推向他。',
+      text: '大四的教室空了一半。\n\n你走进教室，第一反应还是看他的座位。\n\n座位是空的。\n\n窗外的树和四年前一样。风从半开的窗子里吹进来。',
       choices: [
         { t: '在教室里坐一会儿', e: { 心态: 3 }, r: '你坐在他的位置上，看着黑板。\n\n阳光从窗户照进来，灰尘在光里飘。\n\n你坐了很久，直到有人来关灯。' },
         { t: '拍一张空座位', e: { 心态: -1 }, r: '你拍了一张照片。\n\n照片里只有桌子、椅子和一束光。\n\n后来你翻相册的时候，在这张照片上停了很久。' },
@@ -4870,28 +4908,45 @@ function renderLife1End() {
     <div class="dream-call">
       <div class="dream-call-title">你想起初遇的那个夏天。</div>
       <div class="dream-call-sub">如果还能重来，你会不会早一点说？</div>
-      <button class="btn gold dream-btn" onclick="enterDreamGate()">闭上眼睛</button>
-      <button class="btn ghost" onclick="restart()">重新开始</button>
     </div>
+  </div>
+  <div class="continue-dock">
+    <button class="btn gold continue-main" onclick="enterDreamGate()">继续</button>
+    <div class="continue-dock-sub">你闭上眼睛。</div>
   </div>`;
 }
 
+function fadeThrough(fn) {
+  const el = document.getElementById('fadeOverlay');
+  if (!el || el.classList.contains('show')) { fn(); return; }
+  el.classList.add('show');
+  setTimeout(() => {
+    fn();
+    setTimeout(() => el.classList.remove('show'), 80);
+  }, 420);
+}
+
 function enterDreamGate() {
-  S.phase = 'dreamGate';
-  saveRun();
-  render();
-  scrollTop();
+  fadeThrough(() => {
+    S.phase = 'dreamGate';
+    saveRun();
+    render();
+    scrollTop();
+  });
+}
+
+function enterDream() {
+  fadeThrough(() => startDream());
 }
 
 function renderDreamGate() {
   return `<div class="dream-screen">
     <div class="dream-inner">
-      <div class="dream-quote">也许遗憾才是世间最常有的事情吧。<br>无论我如何加快脚步向你奔去，最后还是偏离了路线。</div>
       <div class="dream-line">你闭上眼睛。</div>
       <div class="dream-line dim">蝉鸣从很远的地方传来。</div>
       <div class="dream-line dim">九月的太阳，又晒在脸上。</div>
       <div class="dream-line">你听见有人在喊集合。</div>
-      <button class="btn gold dream-btn" onclick="startDream()">睁开眼</button>
+      <button class="btn gold dream-btn continue-main" onclick="enterDream()">继续</button>
     </div>
   </div>`;
 }
@@ -5293,6 +5348,7 @@ function hydrateRun(data) {
   s.confessed = !!(data && data.confessed);
   s.life1Seen = Array.isArray(data && data.life1Seen) ? data.life1Seen.slice() : [];
   s.pendingQuote = (data && data.pendingQuote) || null;
+  if (s.phase === 'quote' && !s.pendingQuote) s.phase = s.last ? 'reply' : (s.current ? 'event' : 'termEnd');
   s.savedAt = (data && data.savedAt) || 0;
   s.friends = {};
   const savedFriends = (data && data.friends) || {};
@@ -5822,7 +5878,7 @@ function refreshPhoneUnread() {
 function render() {
   refreshPhoneUnread();
   const start = S.phase === 'start';
-  const quiet = start || ['end', 'wake', 'life1End', 'dreamGate', 'dreamFinale', 'quote'].includes(S.phase);
+  const quiet = start || ['end', 'wake', 'life1End', 'dreamGate', 'dreamFinale'].includes(S.phase);
   if (quiet) {
     if (typeof hideCouple === 'function') hideCouple();
     if (typeof hideScare === 'function') hideScare();
@@ -5849,7 +5905,7 @@ function render() {
     return;
   }
 
-  const bare = ['dreamGate', 'dreamFinale', 'wake', 'end', 'quote'].includes(S.phase);
+  const bare = ['dreamGate', 'dreamFinale', 'wake', 'end'].includes(S.phase);
   const layout = document.getElementById('layout');
   layout.classList.add('layout-game');
   layout.classList.toggle('layout-bare', bare);
@@ -5858,7 +5914,6 @@ function render() {
 }
 
 function renderHUD(start) {
-  if (S.phase === 'quote') return '';
   const brand = `<div class="brand">
     <span class="num">1 in 15212</span>
     <span class="name">北理人生模拟器</span>
@@ -5951,11 +6006,9 @@ function renderPhase() {
 }
 
 function renderQuote() {
-  return `<div class="quote-screen">
-    <div class="quote-inner">
-      <div class="quote-text">“${escapeHtml(S.pendingQuote || '')}”</div>
-      <button class="quote-continue" onclick="continueFromQuote()">继 续</button>
-    </div>
+  return `<div class="card quote-card">
+    <div class="quote-text">“${escapeHtml(S.pendingQuote || '')}”</div>
+    <button class="quote-continue" onclick="continueFromQuote()">继 续</button>
   </div>`;
 }
 
