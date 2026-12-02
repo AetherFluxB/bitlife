@@ -120,6 +120,7 @@ button{font-family:inherit}
 .tag.study{background:rgba(11,107,67,.08);color:var(--green-deep);border:1px solid var(--green-line)}
 .tag.long{background:rgba(138,106,74,.10);color:#6d5238;border:1px solid rgba(138,106,74,.18)}
 .tag.grad{background:rgba(181,68,47,.09);color:#8c3323;border:1px solid rgba(181,68,47,.18)}
+.tag.friend{background:rgba(122,90,140,.10);color:#6a4a7a;border:1px solid rgba(122,90,140,.20)}
 
 .title{font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.35;margin-bottom:14px;color:var(--ink);letter-spacing:.5px}
 .desc{font-size:15px;line-height:2;color:#3c4a42;margin-bottom:22px;white-space:pre-wrap}
@@ -254,6 +255,22 @@ button{font-family:inherit}
 .naiwa-lines .row b{color:#5b4300;font-variant-numeric:tabular-nums}
 .naiwa-quote{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(122,90,0,.25);font-size:11.5px;color:#7a5a00;line-height:1.7;position:relative;z-index:1}
 .naiwa-quote em{font-style:normal;background:rgba(255,255,255,.45);padding:1px 5px;border-radius:4px}
+
+/* 身边的人 */
+.side-title-sub{float:right;letter-spacing:1px;color:var(--faint);font-weight:600}
+.friend-card{background:linear-gradient(160deg,#f4f8f3,#e9f1e9);border:1px solid var(--green-line)}
+.friend-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.friend-row:last-child{border-bottom:none}
+.friend-row.locked{opacity:.72}
+.friend-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:14px;font-weight:800;color:#fff;background:rgba(30,42,36,.10)}
+.friend-av.naiwa{background:rgba(242,201,76,.35);overflow:hidden;border:1.5px solid rgba(255,255,255,.8)}
+.friend-av.naiwa img{width:100%;height:100%;object-fit:cover}
+.friend-meta{flex:1;min-width:0}
+.friend-nm{font-size:13px;font-weight:800;color:var(--ink);line-height:1.3}
+.friend-role{font-size:10.5px;color:var(--faint);margin-top:2px;line-height:1.5}
+.friend-aff{height:4px;border-radius:999px;background:rgba(11,107,67,.10);overflow:hidden;margin-top:5px}
+.friend-aff i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green),#7aa84f);transition:width .4s ease}
+.friend-tag{flex:0 0 auto;font-size:10px;color:var(--green-deep);background:var(--green-soft);padding:2px 7px;border-radius:999px;white-space:nowrap}
 
 .roommate{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
 .roommate:last-child{border-bottom:none}
@@ -449,20 +466,6 @@ button{font-family:inherit}
   .major-head .gpa{font-size:28px}
 }
 
-/* ---------- 屏幕监控异常 ---------- */
-.alert-card{position:fixed;top:84px;right:22px;z-index:58;display:flex;align-items:center;gap:9px;width:250px;padding:11px 12px 14px;border-radius:12px;border:1px solid rgba(181,68,47,.45);background:rgba(24,10,9,.95);color:#f1d9d4;box-shadow:0 12px 30px rgba(60,10,8,.35);cursor:pointer;text-align:left;overflow:hidden;animation:alertIn .2s ease}
-.alert-card.hidden{display:none}
-.alert-dot{width:8px;height:8px;border-radius:50%;background:#d3455b;box-shadow:0 0 0 0 rgba(211,69,91,.6);animation:alertPulse 1.4s infinite;flex:0 0 auto}
-.alert-body{display:flex;flex-direction:column;gap:2px;min-width:0}
-.alert-body b{font-size:12.5px;color:#f3c9c1;letter-spacing:1px}
-.alert-body span{font-size:10.5px;color:#b78f88}
-.alert-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.08)}
-.alert-bar i{display:block;height:100%;width:100%;background:#d3455b;transform-origin:left;animation:alertBar 12s linear forwards}
-@keyframes alertBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-@keyframes alertPulse{0%{box-shadow:0 0 0 0 rgba(211,69,91,.55)}70%{box-shadow:0 0 0 9px rgba(211,69,91,0)}100%{box-shadow:0 0 0 0 rgba(211,69,91,0)}}
-@keyframes alertIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-@media(max-width:620px){.alert-card{top:72px;left:12px;right:12px;width:auto}}
-
 /* ---------- 静园D · 夜班 ---------- */
 .night-card{background:#07110c;color:#d8e4dc;border:1px solid rgba(242,201,76,.18);max-width:560px}
 .night-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
@@ -514,7 +517,7 @@ body.shake{animation:shake .35s}
 
 /* ---------- 导员情侣 & 界面层次 ---------- */
 .couple-ghost{position:fixed;z-index:55;display:flex;align-items:center;gap:6px;padding:10px 12px 12px;border-radius:14px;border:1.5px dashed rgba(196,122,44,.55);background:rgba(255,248,216,.97);box-shadow:0 12px 32px rgba(122,90,0,.20);cursor:pointer;transform:translate(-50%,-50%);animation:cgIn .18s ease;overflow:hidden}
-.couple-ghost::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--yellow);transform-origin:left;animation:cgBar 2.2s linear forwards}
+.couple-ghost::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--yellow);transform-origin:left;animation:cgBar 1s linear forwards}
 .cg-fig{position:relative;width:15px;height:28px;border-radius:7px 7px 4px 4px;background:#0b6b43;display:block}
 .cg-fig::before{content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#0b6b43}
 .cg-f{background:#2f7d8a;height:26px}
@@ -582,11 +585,43 @@ body.shake{animation:shake .35s}
 .review-card .nm{font-size:13.5px;font-weight:700;color:#fff}
 .review-card .fx{font-size:10.5px;color:#b9c9be;line-height:1.6;margin-top:4px}
 .review-card:disabled{opacity:.75;cursor:default}
+
+/* 抢课 · 公选 & 体育 */
+.ke-intro{font-size:11.5px;color:#a9bcb0;line-height:1.85;margin-bottom:4px}
+.ke-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.ke-sec{margin:12px 0 0}
+.ke-sec-title{font-size:10.5px;letter-spacing:2.5px;color:#8fa79a;font-weight:700;margin:10px 0 7px}
+.ke-card{display:block;width:100%;text-align:left;font-family:inherit;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.05);color:#e9f2ea;cursor:pointer;margin-bottom:7px;transition:.16s}
+.ke-card:hover{border-color:rgba(242,201,76,.45);background:rgba(242,201,76,.08)}
+.ke-card.sel{border-color:var(--yellow);background:rgba(242,201,76,.14);box-shadow:0 0 0 1px rgba(242,201,76,.35) inset}
+.ke-card.ke-skip{background:rgba(255,255,255,.025);border-style:dashed}
+.ke-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ke-name{font-size:13.5px;font-weight:700;color:#fff}
+.ke-tier{font-size:10px;padding:2px 8px;border-radius:999px;font-weight:700;white-space:nowrap}
+.ke-tier.hot{background:rgba(181,68,47,.22);color:#ffb8a8}
+.ke-tier.mid{background:rgba(242,201,76,.16);color:#ffe6a0}
+.ke-tier.easy{background:rgba(63,155,108,.20);color:#a9e2bd}
+.ke-tier.skip{background:rgba(255,255,255,.10);color:#b9c9be}
+.ke-note{font-size:10.5px;color:#a9bcb0;margin-top:3px;line-height:1.6}
+.ke-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:10px;color:#9fb3a6}
+.ke-fx{font-size:10px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.07);color:#cfe0d5;white-space:nowrap}
+.ke-fx.up{color:#a9e2bd}
+.ke-fx.down{color:#ffb8a8}
+.ke-run-head{margin:6px 0 10px}
+.ke-run-title{font-size:15px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px}
+.ke-run-sub{font-size:10.5px;color:#8fa498;margin-top:6px;line-height:1.6}
+.ke-results{margin-top:8px}
+.ke-line{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;padding:7px 2px;border-bottom:1px dashed rgba(255,255,255,.08)}
+.ke-line:last-child{border-bottom:none}
+.ke-line.ok{color:#b9e6c8}
+.ke-line.no{color:#f0b3a8}
+.ke-line>span:last-child{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:620px){
   .mg-hud{grid-template-columns:1fr;gap:6px}
   .mg-actions{grid-template-columns:1fr}
   .review-grid{grid-template-columns:1fr 1fr}
   .mg-head h3{font-size:19px}
+  .ke-grid{grid-template-columns:1fr}
 }
 
 /* print? no */
@@ -633,12 +668,6 @@ body.shake{animation:shake .35s}
 
   <div id="toast" class="toast"></div>
 
-  <button id="alertCard" class="alert-card hidden" onclick="resolveAlert()" aria-label="监控异常">
-    <span class="alert-dot"></span>
-    <span class="alert-body"><b>监控异常</b><span>静园D · 点击查看</span></span>
-    <span class="alert-bar"><i id="alertBar"></i></span>
-  </button>
-
   <div id="jumpscare" class="jumpscare hidden" onclick="hideScare()" role="alert" aria-label="校园怪谈">
     <img id="jsImg" class="js-img" src="" alt="">
     <div id="jsCaption" class="js-caption"></div>
@@ -650,6 +679,12 @@ body.shake{animation:shake .35s}
    1 in 15212 · 北理人生模拟器 — 内容数据
    北理工良乡 · 睿信书院 · 信息科学技术类
    ============================================================ */
+
+/* ---------------- 存档版本 ----------------
+   v2 从 v1.4 开始使用独立命名空间：旧版 bitlife_*_v1 的键保留但不读取，
+   避免旧周目、旧收集、旧成就影响新版本。 */
+const SAVE_VERSION = 'v2';
+const SAVE_KEY = name => 'bitlife_' + SAVE_VERSION + '_' + name;
 
 const TERMS = [
   { label: '大一 · 秋冬', short: '大一上', weather: '晴' },
@@ -890,7 +925,7 @@ const EVENTS_0 = [
         t: '自己盯着屏幕抢，赌手速',
         mini: 'qiangke',
         special: () => ({ reply: '你打开教务系统，倒计时归零。\n\n页面卡了三秒。' }),
-        hint: '（小游戏：光标进绿区时点“抢”）',
+        hint: '（小游戏：公选 / 体育分开抢，逐轮加难）',
       },
     ],
   },
@@ -1624,6 +1659,7 @@ MEMORY_DEFS.push(
   { id: 'qiangke', title: '抢到了',   img: 'chibi',  line: '光标进绿区的那一刻，你点下了“抢”。' },
   { id: 'realize', title: '你喜欢他', img: 'down',   line: '你盯着天花板，第一次没有骗自己：你喜欢他。' },
   { id: 'night', title: '六点', img: 'down', line: '你在静园D值了一夜班。六点的时候，天亮了。' },
+  { id: 'shenbian', title: '身边的人', img: 'laugh', line: '毕业前，你们在北湖走了一圈。四个人，一个也没少。' },
 );
 
 /* ---------------- 额外事件 ---------------- */
@@ -2140,6 +2176,467 @@ const HORROR_EVENTS = {
 </script>
 <script>
 /* ============================================================
+   身边的人 · 奶龙的朋友
+   阿泽（室友 / 篮球）· 小鹿（实验室 / 学霸）· 大鹏（社团 / 社交）
+   ============================================================ */
+
+const FRIEND_DEFS = [
+  {
+    id: 'aze', name: '阿泽', initial: '泽', color: '#2f7d8a',
+    role: '奶龙的室友 · 篮球搭子',
+    hint: '篮球场上，总有一个声音很大的家伙',
+    diary: '他说话很大声，笑起来整个楼道都能听见。',
+    ending: '阿泽：回了老家，在体校当教练。朋友圈还是篮球。',
+    endingClose: '阿泽：留在北京读研。你们偶尔约一场球，他每次都迟到。',
+  },
+  {
+    id: 'xiaolu', name: '小鹿', initial: '鹿', color: '#8a6a4a',
+    role: '奶龙的实验室同学',
+    hint: '实验室楼下，总有人抱着一摞笔记',
+    diary: '她说话很轻，字写得很工整。',
+    ending: '小鹿：考研去了另一座城市，偶尔在群里发猫。',
+    endingClose: '小鹿：读博了。她说以后要请你去她的毕业典礼。',
+  },
+  {
+    id: 'dapeng', name: '大鹏', initial: '鹏', color: '#7a5a00',
+    role: '奶龙的社团朋友',
+    hint: '社团的局，从来不缺人张罗',
+    diary: '他张罗所有人的事，好像从来不会累。',
+    ending: '大鹏：去了大厂做运营。群还在，只是没人说话了。',
+    endingClose: '大鹏：创业去了。他说缺人随时找他。',
+  },
+];
+
+/* ---------------- 状态 ---------------- */
+function friendOf(id) {
+  if (!S) return { met: false, affinity: 0 };
+  if (!S.friends || typeof S.friends !== 'object') S.friends = {};
+  let st = S.friends[id];
+  if (!st || typeof st !== 'object') st = S.friends[id] = { met: false, affinity: 0 };
+  if (typeof st.affinity !== 'number' || isNaN(st.affinity)) st.affinity = 0;
+  st.met = !!st.met;
+  return st;
+}
+function hasFriend(p, id) {
+  const f = p && p.friends && p.friends[id];
+  return !!(f && f.met);
+}
+function metFriendCount() {
+  return FRIEND_DEFS.filter(f => hasFriend(S, f.id)).length;
+}
+function friendAffLabel(v) {
+  if (v >= 55) return '很熟';
+  if (v >= 35) return '朋友';
+  if (v >= 15) return '说得上话';
+  return '刚认识';
+}
+function meetFriend(id, delta) {
+  const def = FRIEND_DEFS.find(f => f.id === id);
+  if (!def) return;
+  const st = friendOf(id);
+  const first = !st.met;
+  st.met = true;
+  st.affinity = clamp(st.affinity + (delta || 0), 0, 100);
+  if (first) {
+    if (S.diary) S.diary.push({ term: S.term, text: '认识了' + def.name + '。' + def.diary });
+    showToast('身边的人 +1 · ' + def.name);
+  }
+  if (typeof checkAchievements === 'function' && S.phase !== 'start') checkAchievements();
+}
+function addFriendAffinity(id, delta) {
+  const st = friendOf(id);
+  if (!st.met) { meetFriend(id, delta); return; }
+  st.affinity = clamp(st.affinity + (delta || 0), 0, 100);
+  if (typeof checkAchievements === 'function' && S.phase !== 'start') checkAchievements();
+}
+
+/* ---------------- 侧栏卡片 ---------------- */
+function renderFriendsCard() {
+  const met = !!(S.flags && S.flags.metNaiwa);
+  const bond = S.bond || 0;
+  const bondLabel = !met ? '还没认识'
+    : bond >= 55 ? '说得上话'
+      : bond >= 30 ? '同学 · 偶尔开黑'
+        : '同学';
+  const naiwaRow = `<div class="friend-row is-naiwa">
+    <div class="friend-av naiwa"><img src="${IMG(met ? 'avatar' : 'avatar-down')}" alt="" style="${met ? '' : 'filter:grayscale(1);opacity:.55;'}"></div>
+    <div class="friend-meta">
+      <div class="friend-nm">奶龙</div>
+      <div class="friend-role">${met ? '计算机学院 · 计算机科学与技术' : '军训时，你还没注意到他'}</div>
+    </div>
+    <span class="friend-tag">${bondLabel}</span>
+  </div>`;
+  const rows = FRIEND_DEFS.map(f => {
+    const st = (S.friends && S.friends[f.id]) || { met: false, affinity: 0 };
+    if (!st.met) {
+      return `<div class="friend-row locked">
+        <div class="friend-av">?</div>
+        <div class="friend-meta">
+          <div class="friend-nm">？？？</div>
+          <div class="friend-role">${f.hint}</div>
+        </div>
+      </div>`;
+    }
+    const pct = clamp(Math.round(st.affinity), 0, 100);
+    return `<div class="friend-row">
+      <div class="friend-av" style="background:${f.color}">${f.initial}</div>
+      <div class="friend-meta">
+        <div class="friend-nm">${f.name}</div>
+        <div class="friend-role">${f.role}</div>
+        <div class="friend-aff"><i style="width:${pct}%"></i></div>
+      </div>
+      <span class="friend-tag">${friendAffLabel(st.affinity)}</span>
+    </div>`;
+  }).join('');
+  return `<div class="side-card friend-card">
+    <div class="side-title">身 边 的 人 <span class="side-title-sub">${metFriendCount()} / ${FRIEND_DEFS.length}</span></div>
+    ${naiwaRow}${rows}
+  </div>`;
+}
+
+/* ---------------- 事件 ---------------- */
+const FRIEND_EVENTS = {
+  /* 大一 · 春夏：阿泽 */
+  1: [
+    {
+      id: 'fr_aze_intro', title: '篮球场', tag: '朋友', forced: true, order: 6.5,
+      cond: p => !hasFriend(p, 'aze'),
+      text: '傍晚，你从北食堂出来，路过篮球场。\n\n有人喊：“奶龙，传球。”你下意识停住。\n\n一个穿 8 号球衣的男生把球抛过去，没传准，球滚到你脚边。他跑过来捡球，抬头看了你一眼。\n\n“你是奶龙他们班的吧？我是他室友，阿泽。”',
+      choices: [
+        {
+          t: '“嗯。”把球扔回去',
+          e: { 圈子: 3, 心态: 2 },
+          special: () => {
+            meetFriend('aze', 12);
+            return { reply: '球砸在他手里，他“嘿”了一声。\n\n“以后常来啊，我们每周三都打。”他说。\n\n你点了点头，走出去很远才想起来，自己没说名字。' };
+          },
+        },
+        {
+          t: '站在场边看一会儿',
+          e: { 心态: 4, 体力: -2 },
+          special: () => {
+            meetFriend('aze', 8);
+            return { reply: '你在场边站了十分钟。\n\n阿泽进了一个球，回头冲你比了个手势。奶龙在球场另一头，没看见你。\n\n你走的时候，阿泽喊：“下次一起来！”' };
+          },
+        },
+        {
+          t: '“我不认识他。”',
+          e: { 心态: -2 },
+          special: () => {
+            meetFriend('aze', 3);
+            return { reply: '他“哦”了一声，抱着球回去了。\n\n你走了两步，听见后面有人喊他：“阿泽，快点。”\n\n后来在楼道里，你撞见他和奶龙一起下楼。他冲你点了点头，好像早就知道你是谁。' };
+          },
+        },
+      ],
+    },
+  ],
+
+  /* 大二 · 秋冬：小鹿 + 阿泽崴脚 */
+  2: [
+    {
+      id: 'fr_xiaolu_intro', title: '借笔记', tag: '朋友', forced: true, order: 6.5,
+      cond: p => !hasFriend(p, 'xiaolu'),
+      text: '专业课上完，你正收拾书包，一个女生追上来。\n\n“你是——那个谁吧？”她翻了翻手机，“奶龙说你笔记记得好。能借我看看吗？就一节课。”\n\n她说话很轻，头发扎得很低。胸牌上写着：小鹿。',
+      choices: [
+        {
+          t: '把笔记递给她',
+          e: { 心态: 3, 圈子: 2 },
+          special: () => {
+            meetFriend('xiaolu', 10);
+            return { reply: '她接过去，翻得很认真。\n\n“你字真好看。”她说，“我跟奶龙一个实验室，他总说你们班有个安静的人，笔记像印刷的。”\n\n你愣了一下。原来他提过你。' };
+          },
+        },
+        {
+          t: '“我笔记挺乱的，别笑话。”',
+          e: { 心态: 2 },
+          special: () => {
+            meetFriend('xiaolu', 12);
+            return { reply: '“乱才真实。”她笑了一下。\n\n她从包里拿出自己的笔记，工整得像另一种字体。“我们换着看？”\n\n那天下课，你们在教室多坐了二十分钟。' };
+          },
+        },
+        {
+          t: '“我回头发你电子版。”',
+          e: { 圈子: 1 },
+          special: () => {
+            meetFriend('xiaolu', 6);
+            return { reply: '你说完就后悔了——你根本没有电子版。\n\n晚上你对着手机拍了一个小时。发过去的时候，她回：“谢谢，你人真好。”' };
+          },
+        },
+      ],
+    },
+    {
+      id: 'fr_aze_ankle', title: '崴脚', tag: '朋友', order: 5.0,
+      cond: p => hasFriend(p, 'aze'),
+      text: '阿泽打球崴了脚，在群里发了一张肿起来的脚踝照片。\n\n奶龙回：“谁在宿舍？帮忙扶一下。”\n\n你盯着屏幕。宿舍楼离球场十五分钟。',
+      choices: [
+        {
+          t: '去扶他回来',
+          e: { 体力: -4, 心态: 3 },
+          special: () => {
+            addFriendAffinity('aze', 16);
+            return { reply: '你赶到球场的时候，阿泽正单脚跳着找鞋。\n\n“你咋来了？”他愣了一下，“奶龙叫你来的？”\n\n你说没有。他看了你一会儿，笑了：“行，够意思。”\n\n回去的路上，他一直在说奶龙比赛的事。你听着，没有打断。', bond: 1 };
+          },
+        },
+        {
+          t: '在群里说“叫个室友”',
+          e: { 心态: 1 },
+          special: () => {
+            addFriendAffinity('aze', 2);
+            return { reply: '你发完就把手机扣在桌上。\n\n后来是隔壁宿舍的人把他扶回来的。他在群里说“谢谢大家”。\n\n你看着那四个字，觉得自己有点多余。' };
+          },
+        },
+        {
+          t: '去，但一路上都在找奶龙',
+          e: { 心态: -2 },
+          special: () => {
+            addFriendAffinity('aze', 4);
+            return { reply: '你扶着他往回走，眼睛一直在往球场那边看。\n\n“你找谁呢？”阿泽突然问。\n\n你说没有。他“哦”了一声，没再说话。', bond: 2 };
+          },
+        },
+      ],
+    },
+  ],
+
+  /* 大二 · 春夏：大鹏 + 小鹿补课 + 大鹏的局 */
+  3: [
+    {
+      id: 'fr_dapeng_intro', title: '群拉我一下', tag: '朋友', forced: true, order: 6.5,
+      cond: p => !hasFriend(p, 'dapeng'),
+      text: '社团招新那天，一个高个子在摊位后面招手：“哎，你是奶龙朋友吧？”\n\n他叫大鹏，说话像自带扩音器。\n\n“周五狼人杀，来不来？我建个群。”他不由分说地掏出手机。\n\n进群之后，你看到群里第一个说话的人，头像是那个黄色的奶蛙。',
+      choices: [
+        {
+          t: '去',
+          e: { 心态: 5, 圈子: 4 },
+          special: () => {
+            meetFriend('dapeng', 12);
+            return { reply: '周五你去了。包间里坐了八个人，奶龙在角落里洗牌。\n\n他抬头看见你，说：“你也来啦。”\n\n你“嗯”了一声，在他对面坐下。那一局你一句话也没说，但一直在听。', bond: 1 };
+          },
+        },
+        {
+          t: '进群，但只在群里潜水',
+          e: { 心态: 2, 圈子: 2 },
+          special: () => {
+            meetFriend('dapeng', 7);
+            return { reply: '你进了群，把消息设成了免打扰。\n\n那天晚上，群里刷了三百多条。你一条一条看完了，看到他说“下次还来”的时候，停了一下。' };
+          },
+        },
+        {
+          t: '“我不太会玩。”',
+          e: { 心态: 1 },
+          special: () => {
+            meetFriend('dapeng', 4);
+            return { reply: '大鹏说“没事，我教你”。\n\n硬拉着你进了群。群里有人发了张表情包，奶龙回了一个“哈哈哈”。\n\n你看着那三个字，把手机攥了很久。' };
+          },
+        },
+      ],
+    },
+    {
+      id: 'fr_xiaolu_notes', title: '小鹿的笔记', tag: '朋友', order: 5.0,
+      cond: p => hasFriend(p, 'xiaolu'),
+      text: '《自动控制原理》期中，你考了 61。\n\n晚上，小鹿发来一个压缩包，里面是整理好的笔记和往年题。\n\n“奶龙说你最近状态不太好。”她补了一句。',
+      choices: [
+        {
+          t: '认真看完，不会的问她',
+          e: { 体力: -3, 绩点: 0.04, 心态: 2 },
+          special: () => {
+            addFriendAffinity('xiaolu', 15);
+            return { reply: '你花了三个晚上。\n\n不懂的地方，她讲得很慢，讲完会问“这样能懂吗”。\n\n期末你考了 82。她说“看吧”，比你还高兴。' };
+          },
+        },
+        {
+          t: '请她喝奶茶',
+          e: { 圈子: 3, 心态: 2, 体力: -1 },
+          special: () => {
+            addFriendAffinity('xiaolu', 12);
+            return { reply: '你们在食堂坐了一个小时。\n\n她突然说：“你每次听到他名字，都会停一下。”\n\n你握着杯子，没接话。\n\n“我乱说的。”她低下头，喝了一口奶茶。' };
+          },
+        },
+        {
+          t: '只回一句“谢谢”',
+          e: { 心态: -2 },
+          special: () => {
+            addFriendAffinity('xiaolu', 3);
+            return { reply: '你回了“谢谢”。\n\n她回了一个“嗯”。\n\n那个压缩包在你电脑里放了很久，你没有打开。' };
+          },
+        },
+      ],
+    },
+    {
+      id: 'fr_dapeng_party', title: '周五的局', tag: '朋友', order: 5.2,
+      cond: p => hasFriend(p, 'dapeng'),
+      text: '大鹏在群里问：“周五老地方，谁来？”\n\n你数了数接龙，奶龙也在里面。\n\n大鹏私聊你：“来嘛，就差你了。”',
+      choices: [
+        {
+          t: '去，坐下就玩',
+          e: { 心态: 6, 圈子: 4 },
+          special: () => {
+            addFriendAffinity('dapeng', 14);
+            return { reply: '那天你抽到了狼人。\n\n第一晚，你谁也没杀。天亮的时候，奶龙指着你说“他不对劲”，全桌都笑了。\n\n你也笑了。那是你第一次在这么多人面前笑出声。', bond: 1 };
+          },
+        },
+        {
+          t: '早点去，帮忙搬东西',
+          e: { 体力: -3, 圈子: 2, 心态: 3 },
+          special: () => {
+            addFriendAffinity('dapeng', 16);
+            return { reply: '你提前半小时到，帮大鹏搬了两箱水。\n\n“可以啊你。”他拍了拍你的肩，“以后缺人我第一个叫你。”\n\n那晚你坐在最边上，但没有人让你觉得多余。' };
+          },
+        },
+        {
+          t: '临时说有事',
+          e: { 心态: -3 },
+          special: () => {
+            addFriendAffinity('dapeng', -4);
+            return { reply: '你发了“今晚有事”。\n\n大鹏回“行吧”，后面跟了个哭脸。\n\n晚上你路过那家店，隔着玻璃看见他们在笑。你没有进去。' };
+          },
+        },
+      ],
+    },
+  ],
+
+  /* 大三 · 秋冬：阿泽问你 */
+  4: [
+    {
+      id: 'fr_aze_ask', title: '你最近怎么老问奶龙', tag: '朋友', order: 5.0,
+      cond: p => hasFriend(p, 'aze'),
+      text: '楼道里，阿泽靠着墙，手里转着球。\n\n“问你个事。”他说，“你最近怎么老问我奶龙？”\n\n语气不像开玩笑，也不像审问。',
+      choices: [
+        {
+          t: '“没有啊。”',
+          e: { 心态: -3 },
+          special: () => {
+            addFriendAffinity('aze', 4);
+            return { reply: '“没有就没有。”他耸了耸肩。\n\n球从他手里掉下来，弹了两下。\n\n“他人挺好的。”他捡起球，往楼梯口走，“就是，别老从别人嘴里打听。”' };
+          },
+        },
+        {
+          t: '“就是……有点在意。”',
+          reqCourage: 3,
+          e: { 心态: 5 },
+          special: p => {
+            p.flags.confidedFriend = true;
+            addFriendAffinity('aze', 14);
+            return { reply: '阿泽停了一下。\n\n“我猜也是。”他说得很轻。\n\n“我不问了。你自己想清楚就行。”他拍了下你的肩，“他要是知道，估计也不会觉得奇怪。”\n\n你看着他的背影，突然有点想哭。', bond: 1 };
+          },
+        },
+        {
+          t: '反问“他提过我吗？”',
+          e: { 心态: -2 },
+          special: () => {
+            addFriendAffinity('aze', 6);
+            return { reply: '“提过。”阿泽说。\n\n你心跳了一下。\n\n“说你人挺安静，笔记记得好。”他把球收进包里，“就这些。”\n\n“哦。”你说。\n\n“你还想听什么？”他笑了。', bond: 1 };
+          },
+        },
+      ],
+    },
+  ],
+
+  /* 大三 · 春夏：小鹿差 0.02 */
+  5: [
+    {
+      id: 'fr_xiaolu_baoyan', title: '差 0.02', tag: '朋友', order: 5.0,
+      cond: p => hasFriend(p, 'xiaolu'),
+      text: '保研名单出来那天，小鹿坐在实验楼门口的台阶上。\n\n“我算了一晚上。”她说，“差 0.02。”\n\n奶龙的名字在名单第一行。',
+      choices: [
+        {
+          t: '陪她坐到关楼门',
+          e: { 体力: -4, 心态: 3 },
+          special: () => {
+            addFriendAffinity('xiaolu', 16);
+            return { reply: '你们谁也没说话。\n\n十一点，保安来锁门。她站起来，拍了拍裤子上的灰。\n\n“谢谢你啊。”她说，“你是第一个坐下来的人。”\n\n回去的路上，她突然说：“你别老觉得，自己是在打扰别人。”' };
+          },
+        },
+        {
+          t: '帮她看材料，准备考研',
+          e: { 体力: -3, 绩点: 0.03 },
+          special: () => {
+            addFriendAffinity('xiaolu', 12);
+            return { reply: '你帮她把三年的成绩单和竞赛证书重新排了一遍。\n\n“其实也没那么糟。”她说。\n\n“嗯。”你说，“还早。”\n\n那天你们在自习室待到很晚。窗外有人在放烟花。' };
+          },
+        },
+        {
+          t: '“你可以问问奶龙。”',
+          e: { 心态: -4 },
+          special: () => {
+            addFriendAffinity('xiaolu', -10);
+            return { reply: '她笑了一下。\n\n“你是不是，只会想到他。”\n\n你张了张嘴，没说出话。\n\n“没事。”她站起来，“我回去了。”' };
+          },
+        },
+      ],
+    },
+  ],
+
+  /* 大四 · 秋冬：散伙饭的群 */
+  6: [
+    {
+      id: 'fr_dapeng_dinner', title: '散伙饭的群', tag: '朋友', order: 5.0,
+      cond: p => hasFriend(p, 'dapeng'),
+      text: '大四秋冬，大鹏在群里张罗散伙饭，@了所有人。\n\n奶龙回了一个字：“到。”\n\n你盯着那个字，看了很久。',
+      choices: [
+        {
+          t: '在群里接龙',
+          e: { 圈子: 3, 心态: 4 },
+          special: () => {
+            addFriendAffinity('dapeng', 10);
+            return { reply: '你打了“+1”。\n\n大鹏秒回：“好，就等你。”\n\n吃饭那天，他特意把座位安排在你和奶龙中间。你坐下的时候，不知道该谢他还是该恨他。', bond: 1 };
+          },
+        },
+        {
+          t: '私聊大鹏：“他真去吗”',
+          e: { 心态: -2 },
+          special: () => {
+            addFriendAffinity('dapeng', -4);
+            return { reply: '大鹏回：“你自己来不就知道了。”\n\n后面又补了一句：“哥们，别老问我。我又不是他。”\n\n你看着这句话，把手机放回桌上。', bond: 1 };
+          },
+        },
+        {
+          t: '不接',
+          e: { 心态: -3 },
+          special: () => {
+            addFriendAffinity('dapeng', -2);
+            return { reply: '你把群消息划走了。\n\n那天晚上，群里发了合照。你在照片最边上找到了自己——原来大鹏把你的头像 P 了上去。' };
+          },
+        },
+      ],
+    },
+  ],
+
+  /* 大四 · 春夏：四个人的北湖 */
+  7: [
+    {
+      id: 'fr_four', title: '四个人的北湖', tag: '朋友', forced: true, order: 6.0,
+      cond: p => ['aze', 'xiaolu', 'dapeng'].every(id => hasFriend(p, id)),
+      text: '毕业前，大鹏在群里说：“去北湖走一圈吧，就我们几个。”\n\n阿泽扛着球，小鹿拎着奶茶，奶龙走在最前面。\n\n你落在最后，看着他们的背影。四年了，你还是习惯走在最后。',
+      choices: [
+        {
+          t: '快走两步，跟上去',
+          e: { 心态: 8 },
+          special: () => {
+            ['aze', 'xiaolu', 'dapeng'].forEach(id => addFriendAffinity(id, 8));
+            return { reply: '你走到他们中间。\n\n阿泽把球塞给你，说“毕业了还不会运球，丢不丢人”。小鹿在旁边笑。奶龙回头看了你一眼。\n\n“走快点。”他说。\n\n你“嗯”了一声。那天晚上的风很大，你却一点也不觉得冷。', bond: 3, courage: 1, memory: 'shenbian' };
+          },
+        },
+        {
+          t: '举起手机，拍一张背影',
+          e: { 心态: 4 },
+          special: () => {
+            ['aze', 'xiaolu', 'dapeng'].forEach(id => addFriendAffinity(id, 4));
+            return { reply: '你拍了一张。照片里四个人，三个背影，一个侧脸。\n\n后来你把这张照片设成了壁纸，只用了三天。\n\n第四天，你换回了默认的。', memory: 'shenbian' };
+          },
+        },
+        {
+          t: '慢慢走，隔着一段距离',
+          e: { 心态: 2 },
+          special: () => ({ reply: '你保持着十几步的距离。\n\n北湖的鹅叫了一声。奶龙回过头，朝你招了招手。\n\n你举起手，也招了招，但没有加快脚步。\n\n那张照片你没有拍。', bond: 1 }),
+        },
+      ],
+    },
+  ],
+};
+
+</script>
+<script>
+/* ============================================================
    北理梗 · 收集与图鉴
    ============================================================ */
 
@@ -2159,11 +2656,11 @@ const MEME_DEFS = [
   { id: 'cat',      name: '北理猫',     tag: '校园', desc: '北湖边的流浪猫，趴在路中间，见谁都像学长。' },
   { id: 'waimai',   name: '外卖被偷',   tag: '日常', desc: '外卖显示已送达，柜子里没有。你找了十分钟，最后又点了一份。' },
   { id: 'tice',     name: '体测',       tag: '体育', desc: '1000 米、引体向上、立定跳远。跑完像重生。' },
-  { id: 'couple',   name: '国道 & 鹿岛', tag: '导员', desc: '军训导员情侣，走到哪秀到哪。偶尔闪过他们的背影，2 秒内点中就能捕捉。' },
+  { id: 'couple',   name: '国道 & 鹿岛', tag: '导员', desc: '军训导员情侣，走到哪秀到哪。偶尔闪过他们的背影，1 秒内点中就能捕捉。' },
   { id: 'night',    name: '静园D夜班', tag: '怪谈', desc: '勤工助学夜班保安，看监控、管电量、关门，活到六点。' },
 ];
 
-const MEME_KEY = 'bitlife_meme_v1';
+const MEME_KEY = SAVE_KEY('meme');
 let MEME_UNLOCKED = new Set();
 
 function loadMemes() {
@@ -2207,7 +2704,7 @@ function openMemes() {
    随机出现背影，短时间内点击捕捉
    ============================================================ */
 
-const COUPLE_KEY = 'bitlife_couple_v1';
+const COUPLE_KEY = SAVE_KEY('couple');
 let COUPLE_COUNT = 0;
 let COUPLE_TIMER = null;
 let COUPLE_HIDE_TIMER = null;
@@ -2222,7 +2719,7 @@ function saveCouple() {
 }
 function scheduleCouple(minSec, maxSec) {
   if (COUPLE_TIMER) clearTimeout(COUPLE_TIMER);
-  const delay = rand(minSec || 14, maxSec || 28) * 1000;
+  const delay = rand(minSec || 60, maxSec || 120) * 1000;
   COUPLE_TIMER = setTimeout(spawnCouple, delay);
 }
 function canSpawnCouple() {
@@ -2236,15 +2733,16 @@ function canSpawnCouple() {
   return true;
 }
 function spawnCouple() {
-  if (!canSpawnCouple()) { scheduleCouple(10, 18); return; }
+  if (!canSpawnCouple()) { scheduleCouple(40, 70); return; }
   const el = document.getElementById('coupleGhost');
   if (!el) { scheduleCouple(); return; }
   const w = window.innerWidth || 360;
   const h = window.innerHeight || 640;
-  let x = w * (0.14 + Math.random() * 0.58);
-  let y = h * (0.5 + Math.random() * 0.3);
-  // 避开右下角的手机按钮
-  if (x > w - 150 && y > h - 130) x -= 170;
+  let x = w * (0.1 + Math.random() * 0.8);
+  let y = h * (0.2 + Math.random() * 0.6);
+  // 避开顶部 HUD 和右下角手机按钮
+  if (y < 90) y = 100;
+  if (x > w - 170 && y > h - 140) { x -= 190; y -= 80; }
   el.style.left = Math.round(x) + 'px';
   el.style.top = Math.round(y) + 'px';
   el.classList.remove('hidden');
@@ -2252,7 +2750,7 @@ function spawnCouple() {
   if (typeof sfx === 'function') sfx('notify');
   COUPLE_ACTIVE = true;
   if (COUPLE_HIDE_TIMER) clearTimeout(COUPLE_HIDE_TIMER);
-  COUPLE_HIDE_TIMER = setTimeout(missCouple, 2200);
+  COUPLE_HIDE_TIMER = setTimeout(missCouple, 1000);
 }
 function hideCouple() {
   const el = document.getElementById('coupleGhost');
@@ -2269,18 +2767,22 @@ function captureCouple() {
   if (typeof sfx === 'function') sfx('capture');
   const countEl = document.getElementById('coupleCount');
   if (countEl) countEl.textContent = COUPLE_COUNT;
+  if (S) {
+    S.stats.心态 = clamp(S.stats.心态 + 3, 0, 100);
+    saveRun();
+  }
   unlockMeme('couple');
-  showToast('捕捉成功 · 国道 & 鹿岛 +1');
+  showToast('捕捉成功 · 心态 +3');
   if (typeof checkAchievements === 'function' && S && S.phase !== 'start') checkAchievements();
-  scheduleCouple(16, 30);
+  scheduleCouple(70, 120);
 }
 function missCouple() {
   if (!COUPLE_ACTIVE) return;
   hideCouple();
-  scheduleCouple(16, 32);
+  scheduleCouple(70, 120);
 }
 function startCoupleLoop() {
-  scheduleCouple(10, 20);
+  scheduleCouple(45, 90);
 }
 
 </script>
@@ -2289,8 +2791,8 @@ function startCoupleLoop() {
    校园怪谈 · 全局恐怖元素 / 跳杀
    ============================================================ */
 
-const HORROR_KEY = 'bitlife_horror_v1';
-const SCARE_KEY = 'bitlife_scare_v1';
+const HORROR_KEY = SAVE_KEY('horror');
+const SCARE_KEY = SAVE_KEY('scare');
 let HORROR_ON = true;
 let SCARE_COUNT = 0;
 let HORROR_TIMER = null;
@@ -2592,82 +3094,10 @@ function closeNight() {
 </script>
 <script>
 /* ============================================================
-   屏幕上的“监控异常”
-   长时间不点 → 跳杀
-   ============================================================ */
-
-let ALERT = null;
-let ALERT_SCHEDULE = null;
-let ALERT_HIDE = null;
-let ALERT_RESOLVED = 0;
-let ALERT_MISSED = 0;
-
-function canAlert() {
-  if (!HORROR_ON) return false;
-  if (!S || !['event', 'reply', 'termEnd'].includes(S.phase)) return false;
-  if (document.hidden) return false;
-  if (ALERT) return false;
-  if (typeof NIGHT !== 'undefined' && NIGHT) return false;
-  if (typeof MG !== 'undefined' && MG) return false;
-  const phone = document.getElementById('phoneModal');
-  const modal = document.getElementById('modal');
-  const scare = document.getElementById('jumpscare');
-  if (phone && !phone.classList.contains('hidden')) return false;
-  if (modal && !modal.classList.contains('hidden')) return false;
-  if (scare && !scare.classList.contains('hidden')) return false;
-  return true;
-}
-function scheduleAlert(min, max) {
-  if (ALERT_SCHEDULE) clearTimeout(ALERT_SCHEDULE);
-  ALERT_SCHEDULE = setTimeout(spawnAlert, rand(min || 35, max || 65) * 1000);
-}
-function spawnAlert() {
-  if (!canAlert()) { scheduleAlert(18, 35); return; }
-  const el = document.getElementById('alertCard');
-  const bar = document.getElementById('alertBar');
-  if (!el) { scheduleAlert(); return; }
-  ALERT = { type: 'camera' };
-  el.classList.remove('hidden');
-  if (typeof sfx === 'function') sfx('notify');
-  if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = 'alertBar 12s linear forwards'; }
-  ALERT_HIDE = setTimeout(missAlert, 12000);
-}
-function hideAlert() {
-  const el = document.getElementById('alertCard');
-  if (el) el.classList.add('hidden');
-  if (ALERT_HIDE) { clearTimeout(ALERT_HIDE); ALERT_HIDE = null; }
-}
-function resolveAlert() {
-  if (!ALERT) return;
-  ALERT = null;
-  hideAlert();
-  ALERT_RESOLVED++;
-  if (typeof sfx === 'function') sfx('click');
-  showToast('监控画面恢复了。');
-  scheduleAlert(45, 85);
-}
-function missAlert() {
-  if (!ALERT) return;
-  ALERT = null;
-  hideAlert();
-  ALERT_MISSED++;
-  jumpScare('你在看吗？', 'laugh-head', true);
-  S.stats.心态 = clamp(S.stats.心态 - 6, 0, 100);
-  S.diary.push({ term: S.term, text: '你没有看那条监控。' });
-  saveRun();
-  scheduleAlert(45, 85);
-}
-function startAlertLoop() {
-  scheduleAlert(30, 55);
-}
-
-</script>
-<script>
-/* ============================================================
    音效 · Web Audio 现场合成，无外部音频文件
    ============================================================ */
 
-const SOUND_KEY = 'bitlife_sound_v1';
+const SOUND_KEY = SAVE_KEY('sound');
 let SOUND_ON = true;
 let AC = null;
 
@@ -2764,7 +3194,7 @@ document.addEventListener('click', e => {
   if (!SOUND_ON) return;
   const t = e.target.closest('button, .choice, .chat-choice, .mg-btn');
   if (!t) return;
-  if (t.closest('#jumpscare, #coupleGhost, #alertCard')) return;
+  if (t.closest('#jumpscare, #coupleGhost')) return;
   sfx('click');
 });
 
@@ -2795,7 +3225,12 @@ function startMinigame(type, opts) {
   if (type === 'delta') {
     MG = { type, fun: !!opts.fun, round: 1, youHp: 3, allyHp: 3, enemyHp: 4, cover: 0, log: ['行动开始。'], done: false, win: false };
   } else if (type === 'qiangke') {
-    MG = { type, fun: !!opts.fun, attempts: 3, success: 0, pos: 50, start: 0, log: [], done: false };
+    MG = {
+      type, fun: !!opts.fun, phase: 'pick', done: false,
+      picks: { gongxuan: null, tiyu: null },
+      queue: [], round: 0, caught: 0, results: [], log: [], leakUsed: false,
+      pos: 50, start: 0, half: 18, speed: 2.6,
+    };
   } else if (type === 'review') {
     MG = { type, fun: !!opts.fun, picked: [], done: false };
   } else if (type === 'tice') {
@@ -2804,10 +3239,7 @@ function startMinigame(type, opts) {
     return;
   }
   renderMinigame();
-  if (type === 'qiangke') {
-    MG.start = performance.now();
-    MG_RAF = requestAnimationFrame(mgTick);
-  } else if (type === 'tice') {
+  if (type === 'tice') {
     MG_RAF = requestAnimationFrame(mgTiceTick);
   }
 }
@@ -2903,53 +3335,203 @@ function finishDelta() {
 }
 
 /* ---------------- 抢课 ---------------- */
+/* 两栏：公选 / 体育。热门课给分高但绿区窄，水课给分低但好抢。
+   每多抢一轮，绿区变窄、光标变快；两门都失手可以再进一轮补选捡漏。 */
+const MG_KE_COURSES = {
+  gongxuan: [
+    { name: '科幻电影鉴赏', tier: '热门', level: 'hot', half: 14, fx: { 绩点: 0.05, 心态: 2 }, note: '给分高，全校都盯着' },
+    { name: '中国美术史', tier: '一般', level: 'mid', half: 18, fx: { 绩点: 0.03, 心态: 4 }, note: '要交论文，但不算难' },
+    { name: '大学生心理健康', tier: '水课', level: 'easy', half: 22, fx: { 心态: 6, 圈子: 2 }, note: '点名就去，给分也还行' },
+  ],
+  tiyu: [
+    { name: '羽毛球', tier: '热门', level: 'hot', half: 14, fx: { 绩点: 0.04, 心态: 3, 圈子: 2 }, note: '场地少，年年爆满' },
+    { name: '游泳', tier: '一般', level: 'mid', half: 18, fx: { 心态: 4, 体力: 4 }, note: '会游的闭眼过' },
+    { name: '太极拳', tier: '水课', level: 'easy', half: 22, fx: { 心态: 3, 体力: 5 }, note: '要早起，但基本不挂' },
+  ],
+};
+const MG_KE_LEAK = { name: '补选捡漏', tier: '捡漏', level: 'easy', half: 20, fx: { 心态: 3, 圈子: 2 }, note: '别人退的课，能上就行' };
+const MG_KE_SPEED = { hot: 3.0, mid: 2.6, easy: 2.2 };
+
+function keRate(half) {
+  return Math.round(2 / Math.PI * Math.asin(Math.min(1, half / 46)) * 100);
+}
+function keFxText(fx) {
+  return Object.entries(fx || {})
+    .filter(([, v]) => v !== 0)
+    .map(([k, v]) => {
+      const val = k === '绩点' ? (v > 0 ? '+' : '') + v.toFixed(2) : (v > 0 ? '+' : '') + v;
+      return `<span class="ke-fx ${v > 0 ? 'up' : 'down'}">${k} ${val}</span>`;
+    }).join('');
+}
 function renderQiangke() {
   const m = MG;
-  const done = m.done;
-  const log = m.log.slice(-4).map(x => `<div>${x}</div>`).join('');
-  const result = done ? `<div class="mg-result">
-    <b>${m.success >= 2 ? '抢到了' : '没抢到'}</b>
-    <p>${m.success >= 2 ? '你抢到了两门还算不错的课。课表没那么难看。' : '热门课全灰了。你只能去补选捡漏。'}</p>
-    <button class="mg-btn primary" onclick="closeMinigame()">继续</button>
-  </div>` : `<button class="mg-btn primary timing-btn" onclick="mgGrab()">抢</button>
-    <div class="mg-foot">还剩 ${m.attempts} 次 · 光标进绿区时点“抢”</div>`;
-  openModal(`${mgHead('选课大战', '教务系统 · 手速局')}
+  if (!m) return;
+  if (m.phase === 'pick') return renderKePick();
+  if (m.phase === 'run') return renderKeRun();
+  return renderKeDone();
+}
+function keCard(cat, c, i, sel) {
+  return `<button class="ke-card ${sel ? 'sel' : ''}" onclick="mgPickCourse('${cat}',${i})">
+    <div class="ke-top"><span class="ke-name">${c.name}</span><span class="ke-tier ${c.level}">${c.tier}</span></div>
+    <div class="ke-note">${c.note}</div>
+    <div class="ke-meta"><span>抢中率约 ${keRate(c.half)}%</span>${keFxText(c.fx)}</div>
+  </button>`;
+}
+function keSkipCard(cat, sel) {
+  return `<button class="ke-card ke-skip ${sel ? 'sel' : ''}" onclick="mgPickCourse('${cat}',-1)">
+    <div class="ke-top"><span class="ke-name">干脆不选</span><span class="ke-tier skip">省事</span></div>
+    <div class="ke-note">不折腾，心态 +2。课表空着就空着。</div>
+  </button>`;
+}
+function renderKePick() {
+  const m = MG;
+  m.ready = m.picks.gongxuan !== null && m.picks.tiyu !== null;
+  const sec = (key, title) => {
+    const list = MG_KE_COURSES[key].map((c, i) => keCard(key, c, i, m.picks[key] === c)).join('');
+    return `<div class="ke-sec"><div class="ke-sec-title">${title}</div>${list}${keSkipCard(key, m.picks[key] === -1)}</div>`;
+  };
+  openModal(`${mgHead('选课大战', '教务系统 · 公选 & 体育')}
+    <div class="ke-intro">公选和体育分开抢。热门课给分高，但抢中率低；水课好抢，给分一般。<br>每多抢一轮，绿区更窄、光标更快。两门都失手，还能补选捡漏。</div>
+    <div class="ke-grid">
+      ${sec('gongxuan', '公 选')}
+      ${sec('tiyu', '体 育')}
+    </div>
+    <button class="mg-btn primary" onclick="mgStartQiangke()" ${m.ready ? '' : 'disabled'}>
+      ${m.ready ? '进入选课页面' : '公选和体育各选一项'}
+    </button>
+  `, 'mg-card');
+}
+function mgPickCourse(cat, idx) {
+  const m = MG;
+  if (!m || m.type !== 'qiangke' || m.phase !== 'pick') return;
+  m.picks[cat] = idx === -1 ? -1 : MG_KE_COURSES[cat][idx];
+  renderQiangke();
+}
+function mgStartQiangke() {
+  const m = MG;
+  if (!m || m.type !== 'qiangke' || m.phase !== 'pick') return;
+  if (m.picks.gongxuan === null || m.picks.tiyu === null) return;
+  m.queue = [];
+  if (m.picks.gongxuan !== -1) m.queue.push(m.picks.gongxuan);
+  if (m.picks.tiyu !== -1) m.queue.push(m.picks.tiyu);
+  m.phase = 'run';
+  m.round = 0;
+  m.caught = 0;
+  m.results = [];
+  m.log = [];
+  m.skipped = (m.picks.gongxuan === -1 ? 1 : 0) + (m.picks.tiyu === -1 ? 1 : 0);
+  if (!m.queue.length) { finishQiangke(); return; }
+  mgBeginKeRound();
+}
+function mgBeginKeRound() {
+  const m = MG;
+  if (!m || m.type !== 'qiangke') return;
+  const c = m.queue[m.round];
+  if (!c) { finishQiangke(); return; }
+  m.cur = c;
+  m.half = Math.max(7, c.half - m.round * 2);
+  m.speed = (MG_KE_SPEED[c.level] || 2.4) + m.round * 0.3;
+  m.pos = 50;
+  m.start = performance.now();
+  if (MG_RAF) cancelAnimationFrame(MG_RAF);
+  MG_RAF = requestAnimationFrame(mgTick);
+  renderQiangke();
+}
+function renderKeRun() {
+  const m = MG;
+  const c = m.cur;
+  if (!c) return;
+  const log = m.log.slice(-3).map(x => `<div>${x}</div>`).join('');
+  openModal(`${mgHead('选课大战', `教务系统 · 第 ${m.round + 1} / ${m.queue.length} 门`)}
+    <div class="ke-run-head">
+      <div class="ke-run-title">《${c.name}》<span class="ke-tier ${c.level}">${c.tier}</span></div>
+      <div class="ke-run-sub">抢中率约 ${keRate(m.half)}% · 越往后绿区越窄、光标越快</div>
+    </div>
     <div class="timing-wrap">
-      <div class="timing-zone"></div>
+      <div class="timing-zone" style="left:${50 - m.half}%;width:${m.half * 2}%"></div>
       <div id="mgCursor" class="timing-cursor" style="left:${m.pos}%"></div>
     </div>
     <div class="mg-log">${log || '<div>页面卡了三秒。倒计时归零。</div>'}</div>
-    ${result}
-    <div class="mg-foot">成功 ${m.success} / 3</div>
+    <button class="mg-btn primary timing-btn" onclick="mgGrab()">抢</button>
+    <div class="mg-foot">光标进绿区时点“抢” · 已抢到 ${m.caught} 门</div>
   `, 'mg-card');
-  if (done && MG_RAF) { cancelAnimationFrame(MG_RAF); MG_RAF = null; }
 }
 function mgTick(ts) {
-  if (!MG || MG.type !== 'qiangke' || MG.done) return;
+  if (!MG || MG.type !== 'qiangke' || MG.phase !== 'run') return;
   const t = (ts - MG.start) / 1000;
-  MG.pos = 50 + 46 * Math.sin(t * 2.6);
+  MG.pos = 50 + 46 * Math.sin(t * MG.speed);
   const cursor = document.getElementById('mgCursor');
   if (cursor) cursor.style.left = MG.pos + '%';
   MG_RAF = requestAnimationFrame(mgTick);
 }
 function mgGrab() {
   const m = MG;
-  if (!m || m.type !== 'qiangke' || m.done) return;
-  const good = m.pos >= 30 && m.pos <= 70;
-  if (good) { m.success++; m.log.push('抢到了。'); }
-  else { m.log.push('点空了，页面卡住。'); }
-  m.attempts--;
-  if (m.attempts <= 0) {
-    m.done = true;
-    if (MG_RAF) { cancelAnimationFrame(MG_RAF); MG_RAF = null; }
-    if (!m.fun) {
-      S.flags['miniDone_qiangke_' + S.term] = true;
-      if (m.success >= 2) { S.stats.绩点 = clamp(round2(S.stats.绩点 + 0.05), 0, 4); S.stats.心态 = clamp(S.stats.心态 + 3, 0, 100); unlockMemory('qiangke'); }
-      else { S.stats.心态 = clamp(S.stats.心态 - 4, 0, 100); }
-      saveRun();
+  if (!m || m.type !== 'qiangke' || m.phase !== 'run') return;
+  const c = m.cur;
+  if (!c) return;
+  const ok = Math.abs(m.pos - 50) <= m.half;
+  m.results.push({ c, ok });
+  if (ok) {
+    m.caught++;
+    m.log.push(`抢到了《${c.name}》。`);
+    if (typeof sfx === 'function') sfx('capture');
+  } else {
+    m.log.push(`《${c.name}》变灰了。`);
+  }
+  m.round++;
+  if (m.round < m.queue.length) { mgBeginKeRound(); return; }
+  const missed = m.results.some(r => !r.ok);
+  if (missed && !m.leakUsed) {
+    m.leakUsed = true;
+    m.queue.push(MG_KE_LEAK);
+    mgBeginKeRound();
+    return;
+  }
+  finishQiangke();
+}
+function finishQiangke() {
+  const m = MG;
+  if (!m || m.type !== 'qiangke' || m.phase === 'done') return;
+  m.phase = 'done';
+  m.done = true;
+  if (MG_RAF) { cancelAnimationFrame(MG_RAF); MG_RAF = null; }
+  if (!m.fun) {
+    S.flags['miniDone_qiangke_' + S.term] = true;
+    m.results.forEach(r => { r.actual = applyEffect(r.ok ? r.c.fx : { 心态: -3 }); });
+    if (m.caught >= 1) S.stats.心态 = clamp(S.stats.心态 + 1, 0, 100);
+    if (m.caught >= 2) {
+      S.stats.心态 = clamp(S.stats.心态 + 2, 0, 100);
+      unlockMemory('qiangke');
     }
+    if (m.skipped) applyEffect({ 心态: 2 * m.skipped });
+    saveRun();
   }
   renderQiangke();
+}
+function renderKeDone() {
+  const m = MG;
+  const total = m.queue.length;
+  const lines = m.results.map(r => `<div class="ke-line ${r.ok ? 'ok' : 'no'}">
+    <span>${r.ok ? '✓' : '✗'} ${r.c.name}</span>
+    <span>${r.ok ? keFxText(r.actual) : '心态 −3'}</span>
+  </div>`).join('');
+  const empty = total === 0;
+  const title = empty ? '你没有选课'
+    : m.caught === total ? '全抢到了'
+      : m.caught > 0 ? `抢到了 ${m.caught} 门` : '一门没抢到';
+  const desc = empty ? '你把选课页面关了。课表空着，心里也空着，但至少不用跟几万人挤。'
+    : m.caught === total ? '课表排得满满当当。热点课都被你抢到了，室友问你手速怎么练的。'
+      : m.caught > 0 ? '抢到的那门课还行，剩下的只能补选。你看着课表，说服自己“也还行”。'
+        : '热门课全灰了。你在宿舍坐了一晚上，最后只能等下学期。';
+  openModal(`${mgHead('选课大战', '教务系统 · 结果')}
+    <div class="mg-result">
+      <b>${title}</b>
+      <p>${desc}</p>
+    </div>
+    ${lines ? `<div class="ke-results">${lines}</div>` : ''}
+    <button class="mg-btn primary" onclick="closeMinigame()">继续</button>
+    <div class="mg-foot">${empty ? '本轮跳过选课' : `成功 ${m.caught} / ${total} 门`}</div>
+  `, 'mg-card');
 }
 
 /* ---------------- 期末复习 ---------------- */
@@ -3077,8 +3659,8 @@ function finishTice(win) {
 
 let ACH_UNLOCKED = new Set();
 let CAREER_UNLOCKED = new Set();
-const ACH_KEY = 'bitlife_ach_v1';
-const CAREER_KEY = 'bitlife_career_v1';
+const ACH_KEY = SAVE_KEY('ach');
+const CAREER_KEY = SAVE_KEY('career');
 
 function loadMeta() {
   try {
@@ -3130,6 +3712,8 @@ const ACHIEVEMENTS = [
   { id: 'catch5', name: '狗粮捕手', desc: '捕捉国道和鹿岛 5 次。', global: () => COUPLE_COUNT >= 5 },
   { id: 'night6', name: '活到六点', desc: '在静园D夜班活到 6:00 AM。', check: s => !!s.flags.nightWin },
   { id: 'nightFail', name: '天亮之前', desc: '在静园D夜班被抓住了。', check: s => !!s.flags.nightFail },
+  { id: 'friends3', name: '身边的人', desc: '认识了阿泽、小鹿和大鹏。', check: s => FRIEND_DEFS.every(f => hasFriend(s, f.id)) },
+  { id: 'friend_best', name: '自己人', desc: '和身边的朋友，真的成了朋友。', check: s => FRIEND_DEFS.some(f => hasFriend(s, f.id) && s.friends[f.id].affinity >= 40) },
 ];
 
 function checkAchievements() {
@@ -3220,6 +3804,7 @@ Object.keys(RAW_EVENTS).forEach(t => {
     ...(MEME_EVENTS[t] || []),
     ...(FUN_EVENTS[t] || []),
     ...(HORROR_EVENTS[t] || []),
+    ...(FRIEND_EVENTS[t] || []),
   ];
 });
 const EVENT_MAP = {};
@@ -3227,9 +3812,9 @@ Object.values(ALL_EVENTS).forEach(list => list.forEach(e => { EVENT_MAP[e.id] = 
 Object.values(NAIWA_EVENTS).forEach(e => { EVENT_MAP[e.id] = e; });
 
 const LS = {
-  run: 'bitlife_run_v1',
-  mem: 'bitlife_mem_v1',
-  end: 'bitlife_end_v1',
+  run: SAVE_KEY('run'),
+  mem: SAVE_KEY('mem'),
+  end: SAVE_KEY('end'),
 };
 
 const NAIWA_QUOTES = [
@@ -3310,6 +3895,7 @@ function defaultState() {
     phoneUnread: false,
     naiwaStatus: '在线',
     roommates: [],
+    friends: {},
     ended: false,
   };
 }
@@ -3367,6 +3953,12 @@ function hydrateRun(data) {
   const s = Object.assign(d, data || {});
   s.stats = Object.assign(defaultState().stats, (data && data.stats) || {});
   s.flags = (data && data.flags) || {};
+  s.friends = {};
+  const savedFriends = (data && data.friends) || {};
+  FRIEND_DEFS.forEach(f => {
+    const v = savedFriends[f.id];
+    s.friends[f.id] = { met: !!(v && v.met), affinity: clamp((v && v.affinity) || 0, 0, 100) };
+  });
   s.queue = ((data && data.queue) || []).map(findEvent).filter(Boolean);
   s.current = findEvent(data && data.current);
   s.last = rebuildLast(data && data.last, s);
@@ -3406,7 +3998,6 @@ function init() {
   render();
   startCoupleLoop();
   startHorrorLoop();
-  startAlertLoop();
 }
 
 /* ---------------- 开局 ---------------- */
@@ -3447,6 +4038,7 @@ function newAdmission() {
   S.page = null;
   S.finalAction = null;
   S.roommates = [];
+  S.friends = {};
   S.ended = false;
   S.naiwaStatus = '在线';
 }
@@ -3499,11 +4091,12 @@ function beginGame() {
     S.flags.secondRun = true;
   }
   S.roommates = shuffle(ROOMMATE_POOL).slice(0, 2).map(r => ({ ...r }));
+  COUPLE_COUNT = 0;
+  saveCouple();
   clearRun();
   startTerm();
   startCoupleLoop();
   startHorrorLoop();
-  startAlertLoop();
 }
 function continueRun() {
   if (!SAVED_RUN) return;
@@ -3513,7 +4106,6 @@ function continueRun() {
   scrollTop();
   startCoupleLoop();
   startHorrorLoop();
-  startAlertLoop();
 }
 
 /* ---------------- 学期 / 队列 ---------------- */
@@ -3841,7 +4433,6 @@ function render() {
   if (start || S.phase === 'end') {
     if (typeof hideCouple === 'function') hideCouple();
     if (typeof hideScare === 'function') hideScare();
-    if (typeof hideAlert === 'function') hideAlert();
   }
   document.getElementById('hud').innerHTML = renderHUD(start);
   const phoneBtn = document.getElementById('phoneBtn');
@@ -3927,7 +4518,7 @@ function renderStatsCard() {
 }
 
 function tagClass(tag) {
-  return ({ 军训: 'force', 强制: 'force', 奶龙: 'naiwa', 生活: 'life', 学业: 'study', 毕业: 'grad', 长线: 'long', 怪谈: 'horror' })[tag] || '';
+  return ({ 军训: 'force', 强制: 'force', 奶龙: 'naiwa', 朋友: 'friend', 生活: 'life', 学业: 'study', 毕业: 'grad', 长线: 'long', 怪谈: 'horror' })[tag] || '';
 }
 function effectHTML(e) {
   if (!e) return '';
@@ -4124,6 +4715,11 @@ function renderEnd() {
     if (r.circle >= 68) end = '选调 / 大厂';
     return `<p>${escapeHtml(r.name)}：${end}</p>`;
   }).join('');
+  const friendEnds = FRIEND_DEFS.filter(f => S.friends && S.friends[f.id] && S.friends[f.id].met)
+    .map(f => {
+      const st = S.friends[f.id];
+      return `<p>${st.affinity >= 40 ? f.endingClose : f.ending}</p>`;
+    }).join('');
   return `<div class="card">
     <div class="end-hero">
       <div class="end-kicker">THE END · 2026 — 2030</div>
@@ -4162,6 +4758,7 @@ function renderEnd() {
       <h4>平行世界</h4>
       ${roommates || '<p>室友们都走了。</p>'}
       <p style="color:var(--muted);">奶龙：计算机科学与技术 · 保研 · 北京</p>
+      ${friendEnds ? `<p style="margin-top:12px;color:var(--green-deep);font-weight:700;">身边的人</p>${friendEnds}` : ''}
     </div>
     <div class="btn-row">
       <button class="btn" onclick="restart()">再来一次</button>
@@ -4215,6 +4812,7 @@ function renderSide() {
       <div class="st">绩 ${r.gpa.toFixed(2)}<br>圈 ${Math.round(r.circle)}</div>
     </div>`).join('');
   return `${naiwaCard}
+  ${renderFriendsCard()}
   <div class="side-card">
     <div class="side-title">平 行 世 界</div>
     ${roommates || '<div class="empty-note">还没有室友。</div>'}
@@ -4224,7 +4822,7 @@ function renderSide() {
     <div class="couple-head"><span class="couple-heart">♥</span>国道 & 鹿岛</div>
     <div class="small">军训导员情侣，走到哪秀到哪。</div>
     <div class="couple-count">已捕捉 <b id="coupleCount">${COUPLE_COUNT}</b> 次</div>
-    <div class="small" style="margin-top:6px;">偶尔闪过他们的背影，2 秒内点中就能捕捉。</div>
+    <div class="small" style="margin-top:6px;">偶尔闪过他们的背影，1 秒内点中就能捕捉，心态 +3。</div>
   </div>
   <div class="side-card">
     <div class="side-title">记 忆</div>
@@ -4253,7 +4851,7 @@ function renderStart() {
           <div class="letter-row"><span class="k">姓名</span><span class="v" id="letterName">${nameVal || '（待填写）'}</span></div>
           <div class="letter-row"><span class="k">录取专业</span><span class="v">睿信书院 · 信息科学技术类</span></div>
           <div class="letter-row"><span class="k">入学路径</span><span class="v">高考统招</span></div>
-          <div class="letter-row"><span class="k">宿舍</span><span class="v">静园 B 栋</span></div>
+          <div class="letter-row"><span class="k">宿舍</span><span class="v">勤园 A 栋</span></div>
           <div class="letter-row"><span class="k">学号</span><span class="v">${S.studentId} <span style="font-weight:400;color:var(--faint);font-size:10.5px;">随机生成</span></span></div>
         </div>
         <input id="nameInput" class="name-input" maxlength="12" placeholder="在这里输入你的名字" value="${nameVal}" oninput="onNameInput(this)">
@@ -4266,7 +4864,7 @@ function renderStart() {
         </div>
         <div class="horror-toggle" onclick="toggleHorror()">
           <span class="hdot ${HORROR_ON ? 'on' : ''}"></span>
-          恐怖元素（夜班/监控）${HORROR_ON ? '开' : '关'}
+          恐怖元素（夜班/怪谈）${HORROR_ON ? '开' : '关'}
         </div>
         <div class="horror-toggle" onclick="toggleSound()">
           <span class="hdot ${SOUND_ON ? 'on' : ''}"></span>
@@ -4279,13 +4877,14 @@ function renderStart() {
         </div>
         <div style="text-align:center;margin-top:14px;font-size:11px;color:#9a8d72;letter-spacing:.5px;">
           成就 ${ACH_UNLOCKED.size} / ${ACHIEVEMENTS.length} · 结局 ${CAREER_UNLOCKED.size + [...END_UNLOCKED].filter(k => PAGE_ENDINGS[k]).length} / ${Object.keys(CAREER_ENDINGS).length + 5} · 梗 ${MEME_UNLOCKED.size} / ${MEME_DEFS.length}
+          <br><span style="font-size:10px;opacity:.8;">存档 ${SAVE_VERSION} · 独立存档，不继承旧版进度与收集</span>
         </div>
       </div>
       <div class="letter-foot">
         <b>北京理工大学</b>
         良乡校区 · 睿信书院<br>
         德以明理 · 学以精工<br>
-        <span style="font-size:10px;opacity:.65;">含夜班/监控跳杀 · 胆小可关</span>
+        <span style="font-size:10px;opacity:.65;">含夜班/怪谈跳杀 · 胆小可关</span>
       </div>
       <img class="letter-sticker" src="${IMG('chibi')}" alt="">
     </div>
